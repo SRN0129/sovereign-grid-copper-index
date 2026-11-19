@@ -1,0 +1,15 @@
+SOURCE_ID: GBL_SABIN_DEFENSORIA_SOCIAL_2026
+AGENCY: Columbia Law School Sabin Center, Defensoria del Pueblo (Peru), ACLED, and National Court Dockets
+DOCUMENT_TITLE: Local Opposition to Renewable/Grid Projects (2026), Defensoria Monthly Conflict Reports (No. 269-270), and Mining-Grid Litigation Audit
+PUBLICATION_DATE: 2026-04-01
+CANONICAL_URL: https://climate.law.columbia.edu/content/opposition-renewable-energy-facilities-united-states
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- United States (Sabin Center 2026): 888 state/local restrictions across 48 states (865 local, 23 state) and 567 contested renewable/grid projects (~38 major active annual opposition/litigation incidents; >45 GW stalled/contested + Resolution Copper federal litigation; active court injunctions = 1)
+- Peru (Defensoria del Pueblo Reports 269-270): 185 to 195 total social conflicts (48% to 51% socio-environmental = ~95 cases; ~40 active mining/extractive conflicts annually concentrated in Puno, Ancash, Cusco, Apurimac, Arequipa; >120 kt/yr Tia Maria + Las Bambas disruptions; active court/administrative blocks = 1)
+- Chile: Formal judicial/environmental tribunal (SMA/SEA) objections and water-use disputes (~16 major mining/grid legal challenges/yr; ~6 GW / mine extensions delayed; active court injunctions = 1)
+- Germany: Municipal zoning lawsuits, regional environmental NGO court challenges against overhead lines and wind turbines (~22 active legal/municipal disruption cases/yr; ~14 GW grid/wind delayed; active court injunctions = 1)
+- India: District-level Right of Way (RoW) farmer compensation disputes, Great Indian Bustard (GIB) Supreme Court habitat orders, and Sterlite/Tuticorin 400 kt smelter judicial closure (~26 documented annual RoW/land/judicial incidents; ~35 GW delayed evacuation + 400 kt closed smelter; active court injunctions = 1)
+- DRC (ACLED / Copperbelt & Eastern Conflict): M23 eastern insurgency diverting state fiscal/security capacity plus Katanga/Lualaba artisanal-industrial clashes and road blockades (~32 documented disruption events/yr affecting power/logistics; ~3.5 GW Inga/grid stalled; court/security disruption flag = 1)
+- China: Centralized land acquisition limits formal litigation; localized NIMBY/compensation incidents remain rare (~3 minor localized incidents/yr; ~2 GW localized friction; court injunction flag = 0)
+NOTES: Quantifies social opposition and legal injunctions across all 7 tracked jurisdictions using primary ombudsman, legal observatory, and event-data registries.

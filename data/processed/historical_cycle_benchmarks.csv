@@ -1,1 +1,20 @@
 cycle_name,year,real_copper_price_usd_tonne,global_mine_supply_growth_pct,global_capex_index,supply_response_lag_years,cpi_energy_yoy_pct,source_id,notes
+1970_1982_Energy_Inflation_Shock,1970,4200.0,4.5,100.0,4.0,2.7,GBL_WB_PINKSHEET_COPPER_1970_2026,Pre-shock industrial baseline; nominal $1278/t (constant 2010 USD ~$4200/t)
+1970_1982_Energy_Inflation_Shock,1973,5400.0,4.2,118.0,4.0,8.0,GBL_WB_PINKSHEET_COPPER_1970_2026,First OPEC embargo begins; nominal $1788/t
+1970_1982_Energy_Inflation_Shock,1974,5650.0,1.8,135.0,4.5,29.2,GBL_WB_PINKSHEET_COPPER_1970_2026,1970s real copper peak (~$5650/t in 2010 USD; $2059/t nominal) alongside +29.2% US Energy CPI and CIPEC export curbs
+1970_1982_Energy_Inflation_Shock,1979,4150.0,1.1,122.0,5.0,25.2,GBL_WB_PINKSHEET_COPPER_1970_2026,Second oil shock (Iranian revolution); supply growth stalled near 1.1%
+1970_1982_Energy_Inflation_Shock,1980,4020.0,0.6,130.0,5.0,30.9,GBL_WB_PINKSHEET_COPPER_1970_2026,Peak US Energy CPI (+30.9%) and nominal peak ($2180/t) before monetary tightening
+1970_1982_Energy_Inflation_Shock,1982,2700.0,2.8,88.0,5.0,1.5,GBL_WB_PINKSHEET_COPPER_1970_2026,Volcker recession demand collapse ($1480/t nominal) just as lagged supply arrived
+2002_2012_China_Supercycle,2002,1960.0,1.5,65.0,5.5,-5.9,GBL_WB_PINKSHEET_COPPER_1970_2026,Multi-decade capex trough ($1561/t nominal) at start of China WTO industrialization
+2002_2012_China_Supercycle,2004,3420.0,4.8,85.0,5.5,10.9,GBL_WB_PINKSHEET_COPPER_1970_2026,Initial China demand surge ($2866/t nominal) draws down spare mine capacity
+2002_2012_China_Supercycle,2006,7450.0,0.8,145.0,6.5,11.2,GBL_WB_PINKSHEET_COPPER_1970_2026,First supercycle price breakout ($6722/t nominal) met by near-zero mine growth (0.8%)
+2002_2012_China_Supercycle,2008,7180.0,0.5,180.0,6.5,13.9,GBL_WB_PINKSHEET_COPPER_1970_2026,Global Financial Crisis shock ($6956/t nominal); mining capex surges but ore lags
+2002_2012_China_Supercycle,2011,8550.0,0.4,240.0,7.0,15.4,GBL_WB_PINKSHEET_COPPER_1970_2026,Supercycle peak ($8828/t nominal; ~$8550/t in 2010 USD); mine growth still stuck at 0.4%
+2002_2012_China_Supercycle,2012,7560.0,3.2,265.0,7.0,0.9,GBL_WB_PINKSHEET_COPPER_1970_2026,Lagged mega-mines begin commissioning 6 years after 2006 price breakout ($7962/t nominal)
+2016_2026_Electrification_AI_Crunch,2016,4430.0,5.2,95.0,8.5,-6.6,GBL_WB_PINKSHEET_COPPER_1970_2026,Post-supercycle trough ($4868/t nominal) as 2011-era mines peak (+5.2% supply); capex slashed
+2016_2026_Electrification_AI_Crunch,2020,5220.0,-0.2,108.0,9.5,-8.5,GBL_WB_PINKSHEET_COPPER_1970_2026,COVID mine disruptions (-0.2% growth) as global decarbonization mandates accelerate
+2016_2026_Electrification_AI_Crunch,2021,7530.0,2.4,125.0,10.0,21.0,GBL_WB_PINKSHEET_COPPER_1970_2026,Reflation price surge ($9317/t nominal) and +21.0% Energy CPI; capex remains disciplined
+2016_2026_Electrification_AI_Crunch,2022,6600.0,3.0,138.0,10.0,25.2,GBL_WB_PINKSHEET_COPPER_1970_2026,Russia-Ukraine energy shock (+25.2% Energy CPI); copper $8822/t nominal
+2016_2026_Electrification_AI_Crunch,2024,6450.0,1.8,150.0,10.5,-1.3,GBL_WB_PINKSHEET_COPPER_1970_2026,AI data-center power surge emerges ($9142/t nominal); Cobre Panama closure tightens supply
+2016_2026_Electrification_AI_Crunch,2025,6850.0,1.6,158.0,11.0,1.5,GBL_WB_PINKSHEET_COPPER_1970_2026,Negative smelter TC/RCs confirm acute concentrate shortage ($9947/t nominal; +1.6% mine growth)
+2016_2026_Electrification_AI_Crunch,2026,8850.0,1.5,165.0,11.5,15.0,GBL_WB_PINKSHEET_COPPER_1970_2026,World Bank baseline peak ($13200/t nominal; ~$8850/t in 2010 USD exceeds 1974 and 2011 real peaks) while ICSG mine supply growth remains locked near 1.5%

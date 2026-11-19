@@ -1,0 +1,15 @@
+SOURCE_ID: GBL_IMF_BLS_DESTATIS_TARIFF_2026
+AGENCY: IMF World Economic Outlook / Fiscal Monitor, US BLS, Destatis (Germany), MoSPI (India), NBS (China), INE/CNE (Chile), INEI (Peru), and BCC (DRC)
+DOCUMENT_TITLE: 2025 to 2026 Electricity CPI, Nominal Wage Growth, General Government Fiscal Balances, and Election Calendars
+PUBLICATION_DATE: 2026-10-15
+CANONICAL_URL: https://www.imf.org/en/Publications/WEO
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- United States: Next presidential election 2028; Electricity CPI YoY ~4.8% (above 2.7-3.7% headline due to PJM/data-center capacity spikes); BLS average hourly earnings YoY 3.4%; historical tariff freeze count (10yr) = 0; export tax/ban count = 0; fiscal deficit ~6.5% of GDP
+- Germany: Next federal Bundestag election 2029 (Merz CDU/CSU-SPD coalition elected 2025); Destatis headline CPI 2.8% (Oct 2026), retail electricity CPI pressure ~4.2% before 2026 tax cut relief; negotiated wage growth ~3.8%; historical tariff/price brake interventions (10yr) = 2 (2023 Strompreisbremse + 2026 tax/grid fee relief); fiscal deficit ~2.8% of GDP (expanding under debt-brake reform)
+- India: Next Lok Sabha election 2029 (continuous state assembly cycles incl. UP/Gujarat/Punjab in 2027); MoSPI fuel/electricity CPI ~4.6%; nominal wage growth ~5.2%; historical state free-power/tariff freeze episodes (10yr) = 8 (widespread competitive state assembly electricity subsidies); general government combined fiscal deficit ~7.4% of GDP
+- China: Next Party Congress/leadership cycle 2027; NBS electricity/utility CPI ~1.2%; urban wage growth ~4.8%; historical tariff freeze count = 1 (industrial power rationing/price caps 2021); export control/ban count (10yr) = 4 (gallium, germanium, graphite, antimony/processing tech); augmented fiscal deficit ~4.2% of GDP
+- Chile: Next presidential election 2029 (Kast took office 2026); INE/CNE electricity tariff unfreeze under Laws 21.667 and 21.833 produced cumulative spikes up to 50%+ (~14.5% YoY effective electricity inflation over 2025-2026 normalization vs ~5.0% nominal wage growth); historical tariff freeze count (10yr) = 3 (PEC1/PEC2/MPC post-2019); fiscal deficit ~1.8% of GDP
+- Peru: Next presidential election 2031 (Fujimori won 2026); INEI utility/electricity CPI ~4.1% vs ~3.4% nominal wage growth; historical tariff freeze/subsidy interventions (10yr) = 2; fiscal deficit ~2.4% of GDP
+- DRC: Next presidential election 2028 (Tshisekedi re-elected Dec 2023); BCC elevated inflation (electricity/diesel backup cost inflation ~13.5% vs ~6.5% nominal wage growth); historical tariff freeze count = 2 (SNEL non-cost-reflective frozen tariffs); export ban/quota count (10yr) = 3 (2025-2026 cobalt export halt/quotas + copper revenue audits); fiscal deficit ~2.6% of GDP
+NOTES: Grounds Module 4 political psychology and tariff-freeze feedback inputs in late-2026 macroeconomic releases.
