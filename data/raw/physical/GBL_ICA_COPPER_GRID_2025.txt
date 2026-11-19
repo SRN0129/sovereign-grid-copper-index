@@ -1,0 +1,11 @@
+SOURCE_ID: GBL_ICA_COPPER_GRID_2025
+AGENCY: International Copper Association (Copper Alliance) and S&P Global
+DOCUMENT_TITLE: Copper Intensity in Power Transformers and Transmission-Distribution Networks; The Future of Copper
+PUBLICATION_DATE: 2025-01-15
+CANONICAL_URL: https://internationalcopper.org/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- High-voltage transmission and distribution line copper intensity: 0.5 to 12.0 metric tonnes per circuit-km depending on voltage class and overhead-versus-underground HVDC cable share (mixed HV network base: 3.5 t/km; underground HVDC upper bound: 12.0 t/km)
+- Power transformer copper intensity: 200 kg to 1,200 kg (0.20 to 1.20 metric tonnes) per MVA depending on voltage class (large transmission LPT base: 0.35 t/MVA; smaller distribution transformers up to 1.20 t/MVA)
+- Transformation capacity ratio per GW of grid expansion: ~2,000 to 3,000 MVA per GW (cross-checked against India CEA NEP ratio of 1,270 GVA transformation additions for ~500 GW capacity expansion -> ~2,400 MVA/GW base)
+NOTES: Primary electrical engineering conversion table for transmission lines and transformers.

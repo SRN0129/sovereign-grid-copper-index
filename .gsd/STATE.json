@@ -1,9 +1,18 @@
 {
   "project": "sovereign-grid-copper-index",
-  "current_phase": "Step 0 Complete, Ready for Step 1",
+  "current_phase": "Step 1 Complete, Ready for Step 2",
   "repository_visibility": "private",
   "github_repo": "SRN0129/sovereign-grid-copper-index",
-  "completed_steps": ["Step 0"],
-  "next_step": "Step 1: Lock the 5 target countries and ingest verified IEA/USGS engineering ratios and official national grid targets.",
+  "tracked_countries": [
+    "India",
+    "United States",
+    "China",
+    "Germany",
+    "Chile",
+    "Peru",
+    "Democratic Republic of the Congo"
+  ],
+  "completed_steps": ["Step 0", "Step 1"],
+  "next_step": "Step 2: Collect physical grid interconnection queues, transformer capacities/trade flows (HS 8504/7403), and copper mine/refinery schedules across all 7 countries.",
   "last_updated": "2026-11-19"
 }

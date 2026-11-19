@@ -1,1 +1,14 @@
 parameter,category,unit,low_estimate,base_estimate,high_estimate,source_id,notes
+copper_intensity_solar_pv,generation,tonnes_per_mw,3.0,4.0,5.0,GBL_IEA_MINERALS_GRIDS_2025,Utility-scale PV incl. wiring inverters and grounding
+copper_intensity_wind_onshore,generation,tonnes_per_mw,4.5,6.0,6.5,GBL_IEA_MINERALS_GRIDS_2025,Onshore wind turbine generators and collector cabling
+copper_intensity_wind_offshore,generation,tonnes_per_mw,8.0,9.0,9.5,GBL_IEA_MINERALS_GRIDS_2025,Offshore wind turbines and subsea high-voltage export cables
+copper_intensity_nuclear,generation,tonnes_per_mw,0.5,0.7,1.0,GBL_IEA_MINERALS_GRIDS_2025,High energy-density baseload thermal plant
+copper_intensity_natural_gas,generation,tonnes_per_mw,0.9,1.1,1.4,GBL_IEA_MINERALS_GRIDS_2025,Combined-cycle and combustion turbine plants
+copper_intensity_hv_transmission,transmission,tonnes_per_circuit_km,0.5,3.5,12.0,GBL_ICA_COPPER_GRID_2025,Low bound overhead aluminum-steel hybrid; high bound underground HVDC cable
+copper_intensity_power_transformer,hardware,tonnes_per_mva,0.20,0.35,1.20,GBL_ICA_COPPER_GRID_2025,Large transmission LPTs near 0.20 to 0.40 t/MVA; distribution units up to 1.20 t/MVA
+transformer_capacity_per_gw_expansion,hardware,mva_per_gw,2000.0,2400.0,3000.0,GBL_ICA_COPPER_GRID_2025,Cross-checked against India CEA NEP 1270 GVA additions for ~500 GW expansion
+lpt_manufacturing_lead_time,supply_chain,months,12.0,36.0,48.0,GBL_IEA_MINERALS_GRIDS_2025,2024 to 2026 survey showing doubling of transformer lead times
+hv_ac_cable_lead_time,supply_chain,months,12.0,18.0,24.0,GBL_IEA_MINERALS_GRIDS_2025,Standard high-voltage AC cable factory delivery times
+hvdc_cable_lead_time,supply_chain,months,36.0,60.0,72.0,GBL_IEA_MINERALS_GRIDS_2025,Specialized subsea and underground HVDC cable queues exceeding 5 years
+transmission_project_total_duration,permitting_and_build,months,60.0,108.0,180.0,GBL_IEA_MINERALS_GRIDS_2025,5 to 15 years end-to-end transmission permitting and commissioning
+secondary_copper_scrap_share,mass_conservation,fraction,0.30,0.32,0.35,GBL_USGS_ICSG_COPPER_2026,Global scrap-sourced share of total refined copper supply

@@ -1,0 +1,17 @@
+SOURCE_ID: GBL_IEA_MINERALS_GRIDS_2025
+AGENCY: International Energy Agency (IEA)
+DOCUMENT_TITLE: Electricity Grids and Secure Energy Transitions; Global Critical Minerals Outlook; Building the Future Transmission Grid
+PUBLICATION_DATE: 2025-05-01
+CANONICAL_URL: https://www.iea.org/reports/electricity-grids-and-secure-energy-transitions
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Solar PV copper intensity: ~4.0 metric tonnes per MW (range 3.0 to 5.0 t/MW)
+- Onshore wind copper intensity: ~4.5 to 6.5 metric tonnes per MW (base 6.0 t/MW incl. collector wiring)
+- Offshore wind copper intensity: ~8.0 to 9.5+ metric tonnes per MW (base 9.0 t/MW incl. subsea cabling)
+- Nuclear power copper intensity: ~0.7 metric tonnes per MW (range 0.5 to 1.0 t/MW)
+- Natural gas / thermal copper intensity: ~1.1 metric tonnes per MW (range 0.9 to 1.4 t/MW)
+- Large Power Transformer (LPT) manufacturing lead time (2024 to 2026): 12 to 36+ months (up to 48 months for specialized HV units; doubled vs historical averages)
+- High-voltage AC cable lead time: 12 to 24+ months
+- High-voltage DC (HVDC) subsea/underground cable lead time: 60+ months (exceeding 5 years in peak 2024 to 2026 supply crunch)
+- Overall grid transmission permitting and build duration: 5 to 15 years (60 to 180 months)
+NOTES: Primary engineering baseline for Step 1 copper intensity and hardware lead-time ranges.

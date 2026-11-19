@@ -1,0 +1,13 @@
+SOURCE_ID: CHL_CEN_CNE_2026
+AGENCY: Coordinador Electrico Nacional (CEN) and Comision Nacional de Energia (CNE), Republic of Chile
+DOCUMENT_TITLE: Propuesta de Expansion de la Transmision 2026; Energy Roadmap 2026 to 2030; Kimal-Lo Aguirre HVDC Milestones
+PUBLICATION_DATE: 2026-03-01
+CANONICAL_URL: https://www.coordinador.cl/desarrollo/documentos/planes-de-expansion/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- National Electric System (SEN) installed capacity (2025 to 2026): ~38.2 GW (>53% non-conventional renewables)
+- 2026 to 2032 expansion requirement for 70% to 80% annual renewable consumption, coal phase-out, and mining decarbonization/desalination load: 22.0 GW
+- Flagship Kimal to Lo Aguirre HVDC transmission corridor: 1,346 km, +/-600 kV, 3 GW capacity, major construction initiated early 2026 (~USD 1.5 billion)
+- Annual CEN Transmission Expansion Proposal (2026): USD 647 million to USD 700+ million/yr in national and zonal projects
+- 7-year 2026 to 2032 combined transmission expansion: 4,200 km HV/HVDC lines and USD 6.4 billion grid investment
+NOTES: Incorporates Kimal-Lo Aguirre HVDC milestones and annual CEN transmission expansion budgets.

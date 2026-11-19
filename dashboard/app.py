@@ -8,7 +8,12 @@ and inspect updated country scores, grid capacity shortfalls, and copper balance
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -23,7 +28,6 @@ st.set_page_config(
     layout="wide",
 )
 
-ROOT = Path(__file__).resolve().parent.parent
 ASSUMPTIONS_PATH = ROOT / "models" / "assumptions.json"
 DEFAULT_DATA_DIR = ROOT / "data" / "processed"
 FIXTURE_DATA_DIR = ROOT / "tests" / "fixtures" / "processed"

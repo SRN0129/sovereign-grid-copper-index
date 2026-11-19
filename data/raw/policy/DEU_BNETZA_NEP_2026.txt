@@ -1,0 +1,15 @@
+SOURCE_ID: DEU_BNETZA_NEP_2026
+AGENCY: Bundesnetzagentur (Federal Network Agency) and BMWK, Federal Republic of Germany
+DOCUMENT_TITLE: Netzentwicklungsplan Strom (NEP 2037/2045) and Renewable Energy Act (EEG) Statutory 2030 Targets
+PUBLICATION_DATE: 2026-06-15
+CANONICAL_URL: https://www.bundesnetzagentur.de/EN/Areas/Energy/GridExpansion/start.html
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Germany EEG 2030 statutory targets vs mid-2026 installed baseline:
+  * Solar PV: 126 GW installed (mid-2026) -> 215 GW target (2030) (+89 GW to 2030; +114 GW to 2032)
+  * Onshore wind: 70 GW installed (mid-2026) -> 115 GW target (2030) (+45 GW to 2030; +60 GW to 2032)
+  * Offshore wind: ~9 GW installed (mid-2026) -> 30 GW target (2030) -> ~35 GW (2032) (+26 GW to 2032)
+  * Combined statutory renewable expansion (2026 to 2032): 200.0 GW
+- Extra-high-voltage transmission plan (NEP 2037/2045): ~4,800 km new routes + ~2,500 km reinforcements = 7,300 km core onshore EHV routes (incl. underground HVDC corridors SuedLink, SuedOstLink, DC32/DC35/DC40/DC41/DC42)
+- Estimated transmission system investment: EUR 290 billion by 2037 (EUR 360 to 390 billion by 2045); 7-year 2026 to 2032 prorated USD equivalent (~1.085 USD/EUR) = USD 184.0 billion
+NOTES: Reflects mid-2026 installed base and NEP 2037/2045 transmission investment envelope.

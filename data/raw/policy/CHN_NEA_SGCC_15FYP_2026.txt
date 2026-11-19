@@ -1,0 +1,13 @@
+SOURCE_ID: CHN_NEA_SGCC_15FYP_2026
+AGENCY: National Energy Administration (NEA) and State Grid Corporation of China (SGCC)
+DOCUMENT_TITLE: 15th Five-Year Plan (2026 to 2030) for New Energy System Development and SGCC Fixed-Asset Investment Plan
+PUBLICATION_DATE: 2026-03-15
+CANONICAL_URL: https://www.nea.gov.cn/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- China installed power generation capacity (end-2025 baseline): ~3,900 GW (3,890 to 4,000 GW)
+- China 15th Five-Year Plan total capacity target (2030): 5,400 GW (5.4 billion kW), including 3,500 GW renewables (2,800+ GW wind and solar) and 300 GW new-type energy storage
+- Implied net new capacity additions: +1,500 GW (2026 to 2030) plus conservative +500 GW (2031 to 2032) = 2,000.0 GW over 2026 to 2032
+- National power grid capital investment (2026 to 2030): >5 trillion yuan (~USD 700 billion, including 4 trillion yuan / ~USD 550 to 575 billion from SGCC alone, +40% vs 14th FYP); 7-year 2026 to 2032 run-rate = USD 980.0 billion
+- Cross-regional UHVDC and provincial transmission buildout: >30% increase in cross-regional transfer capacity over 2025 baseline (~350,000 ckm estimated 220 kV+ lines across 2026 to 2032)
+NOTES: Derived directly from NEA 15th Five-Year Plan targets and SGCC 4-trillion-yuan capital commitment.

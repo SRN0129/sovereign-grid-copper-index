@@ -1,0 +1,11 @@
+SOURCE_ID: PER_MINEM_COES_2025_2034
+AGENCY: Ministry of Energy and Mines (MINEM) and Comite de Operacion Economica del Sistema (COES-SINAC), Republic of Peru
+DOCUMENT_TITLE: Plan de Transmision 2025 to 2034 (Ministerial Resolution RM 483-2024-MINEM/DM) and SEIN Generation Outlook 2026
+PUBLICATION_DATE: 2024-12-20
+CANONICAL_URL: https://www.coes.org.pe/Portal/Planificacion/PlanTransmision/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- SEIN effective installed power capacity (end-2025): ~14.4 GW, expanding ~5% in 2026 toward 15.0 GW (0.69 to 1.2 GW solar additions in 2026 alone)
+- Forecast electricity demand growth (~3%/yr to 2034, reaching ~11 GW peak demand and >83,000 GWh, heavily weighted toward southern mining corridor loads): 8.5 GW new generation additions over 2026 to 2032
+- ProInversion binding transmission packages (500 kV and 220 kV lines and substations): USD 0.90 billion to USD 1.27 billion near-term binding portfolio; total 7-year 2026 to 2032 grid capex = USD 2.1 billion across ~3,600 km of 500 kV / 220 kV lines
+NOTES: Official MINEM/COES 10-year transmission plan scaled to 2026 to 2032 horizon.

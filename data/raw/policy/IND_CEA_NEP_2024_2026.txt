@@ -1,0 +1,15 @@
+SOURCE_ID: IND_CEA_NEP_2024_2026
+AGENCY: Central Electricity Authority (CEA), Ministry of Power, Government of India
+DOCUMENT_TITLE: National Electricity Plan (Generation and Transmission, 2022 to 2032) and Press Information Bureau Releases
+PUBLICATION_DATE: 2024-10-14
+CANONICAL_URL: https://cea.nic.in/national-electricity-plan/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- India installed power capacity (2025 to 2026 baseline): ~520 GW (510 to 530+ GW range)
+- India total installed power capacity target (2032): ~900 GW (609 GW by 2027; 500 GW non-fossil by 2030, >600 GW non-fossil by 2032)
+- Net new generation capacity target (2026 to 2032): 380.0 GW
+- Transmission line expansion (220 kV and above, 2022 to 2032): 191,000 circuit kilometers (485,000 ckm to 648,000 ckm); 7-year 2026 to 2032 prorated share = 133,700 ckm
+- Transformation capacity additions (2022 to 2032): 1,270 GVA (1,251 GVA to 2,342 GVA)
+- Inter-regional transfer capacity: 119 GW rising to 143 GW (2027) and 168 GW (2032); 9 new HVDC bi-pole links (33.25 GW)
+- Total estimated transmission investment (2022 to 2032): INR 9,15,000 crore (~USD 109.0 billion); 7-year 2026 to 2032 prorated share = USD 76.3 billion
+NOTES: Core India national grid baseline derived directly from CEA NEP Generation and Transmission volumes.

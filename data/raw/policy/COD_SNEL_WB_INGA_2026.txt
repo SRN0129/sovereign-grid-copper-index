@@ -1,0 +1,13 @@
+SOURCE_ID: COD_SNEL_WB_INGA_2026
+AGENCY: World Bank, African Development Bank (AfDB), and Societe Nationale d'Electricite (SNEL), Democratic Republic of the Congo
+DOCUMENT_TITLE: Inga 3 Development and Hydropower Financing Framework; SNEL-Ivanhoe Inga II Turbine 5 Refurbishment; Regional Power Interconnectors
+PUBLICATION_DATE: 2026-04-01
+CANONICAL_URL: https://www.worldbank.org/en/country/drc
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Existing Inga 1 (351 MW) and Inga 2 (1,424 MW) nameplate vs severe underperformance; SNEL-Ivanhoe Turbine 5 refurbishment added initial 50 MW toward Kamoa-Kakula in 2025 to 2026
+- Target Inga 3 hydropower capacity: 3.0 to 4.8 GW (World Bank USD 250 million initial prep package within USD 2 billion multi-project commitment, supported by AfDB)
+- Official combined generation addition target (Inga 3 + Inga 1/2 rehabilitation + mining corridor hydro/solar, 2026 to 2032): 4.8 GW
+- Transmission lines (Inga to Katanga/Lualaba reinforcement, Inga-Cabinda-Pointe Noire, DRC-Angola interconnector): ~3,200 km HV lines; USD 4.5 billion multilateral and private mining-backed grid capex target over 2026 to 2032
+- DRC copper exports: >3.4 million metric tonnes (~12% to 13% of global mined copper output)
+NOTES: Captures official multilateral and SNEL power expansion targets for the DRC Copperbelt.

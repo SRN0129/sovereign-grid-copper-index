@@ -1,0 +1,12 @@
+SOURCE_ID: GBL_USGS_ICSG_COPPER_2026
+AGENCY: U.S. Geological Survey (USGS) and International Copper Study Group (ICSG)
+DOCUMENT_TITLE: Mineral Commodity Summaries (Copper) and ICSG World Copper Factbook / Statistical Bulletin
+PUBLICATION_DATE: 2026-02-01
+CANONICAL_URL: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- U.S. copper secondary scrap supply share: ~30% of total U.S. copper supply
+- Global secondary (scrap-sourced) refined copper share: 30% to 35% of total refined copper production (base model parameter: 32%)
+- Secondary scrap refined output annual growth rate: ~4.0% to 5.4%
+- Top 3 global mined copper suppliers: Chile (#1), Democratic Republic of the Congo (#2, ~12% to 13% global share, >3.4 Mt exports), Peru (#3)
+NOTES: Establishes global primary-versus-secondary copper mass conservation boundary.

@@ -1,0 +1,13 @@
+SOURCE_ID: USA_EIA_NERC_DOE_2026
+AGENCY: U.S. Energy Information Administration (EIA), North American Electric Reliability Corporation (NERC), and U.S. Department of Energy (DOE)
+DOCUMENT_TITLE: EIA Preliminary Monthly Electric Generator Inventory (2026); NERC Long-Term Reliability Assessment (2025/2026); DOE National Transmission Needs Study and SPARK Initiative
+PUBLICATION_DATE: 2026-02-20
+CANONICAL_URL: https://www.energy.gov/gdo/national-transmission-needs-study
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- EIA planned utility-scale capacity additions (2026 alone): 86.0 GW (43.4 GW solar, 24.0 GW battery storage, 11.8 GW wind, 6.3 GW natural gas)
+- NERC 10-year peak load growth forecast: +224 GW summer peak, +245 to 246 GW winter peak driven by AI data centers and electrification
+- 7-year nameplate expansion trajectory (2026 to 2032 at ~75 GW/yr average nameplate): 525.0 GW
+- DOE historical transmission energized (2016 to 2024): 85,000 circuit-miles (~136,800 km, or ~17,100 km/yr); accelerated 2026 to 2032 requirement (~25,000 km/yr including reconductoring/interties) = 175,000 km
+- Cumulative grid and transmission modernization investment requirement (~USD 1 trillion over 10 to 12 years; SPARK federal-private tranche USD 5.25B): USD 600.0 billion prorated over 2026 to 2032
+NOTES: Combines EIA 2026 generator inventory, NERC LTRA load surge, and DOE transmission benchmarks.
