@@ -1,0 +1,4 @@
+country,fiscal_year,announced_grid_budget_usd_bn,appropriated_budget_usd_bn,disbursed_capital_spend_usd_bn,state_utility_net_margin_pct,tariff_subsidy_burden_gdp_pct,source_id,notes
+Synthetic_Alpha,2025,20.0,17.0,13.5,2.1,0.2,TEST_SYNTH_001,Synthetic fixture
+Synthetic_Beta,2025,50.0,49.0,46.0,4.5,0.4,TEST_SYNTH_002,Synthetic fixture
+Synthetic_Gamma,2025,8.0,6.5,5.0,-3.2,1.1,TEST_SYNTH_003,Synthetic fixture

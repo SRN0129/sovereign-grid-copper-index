@@ -1,0 +1,4 @@
+source_id,country,agency,document_title,publication_date,url,local_pdf_filename,sha256_hash,verification_status,notes
+TEST_SYNTH_001,Synthetic_Alpha,Test Ministry of Energy,Synthetic Grid Plan Fixture,2026-01-01,https://example.invalid/synth1,,,SYNTHETIC_TEST_FIXTURE,Used solely for automated pytest verification
+TEST_SYNTH_002,Synthetic_Beta,Test Grid Operator,Synthetic Copper and Queue Fixture,2026-01-01,https://example.invalid/synth2,,,SYNTHETIC_TEST_FIXTURE,Used solely for automated pytest verification
+TEST_SYNTH_003,Synthetic_Gamma,Test Geological Survey,Synthetic Supply Schedule Fixture,2026-01-01,https://example.invalid/synth3,,,SYNTHETIC_TEST_FIXTURE,Used solely for automated pytest verification

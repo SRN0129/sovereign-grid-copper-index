@@ -1,0 +1,4 @@
+country,next_national_election_year,electricity_cpi_yoy_pct,median_wage_growth_yoy_pct,historical_tariff_freeze_count_10yr,export_tax_or_ban_count_10yr,fiscal_deficit_gdp_pct,source_id,notes
+Synthetic_Alpha,2028,6.8,3.4,1,0,5.8,TEST_SYNTH_001,Synthetic fixture
+Synthetic_Beta,2027,1.2,4.5,0,3,3.9,TEST_SYNTH_002,Synthetic fixture
+Synthetic_Gamma,2027,9.4,3.1,4,2,4.7,TEST_SYNTH_003,Synthetic fixture

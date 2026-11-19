@@ -1,0 +1,181 @@
+"""Automated verification suite for physics, control lag, provenance, Excel, charts, and PDF."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import openpyxl
+import pandas as pd
+import pytest
+
+from models.calculate_index import load_assumptions, run_model
+from models.control_lag import compute_control_lag
+from models.export_excel import export_live_excel
+from models.physics import compute_physical_requirements, gross_generation_for_losses
+from models.provenance import register_raw_file, verify_provenance
+from models.verify_outputs import verify_model_outputs
+from scripts.build_brief_pdf import build_executive_brief
+from scripts.generate_charts import generate_all_charts
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSUMPTIONS_PATH = ROOT / "models" / "assumptions.json"
+FIXTURES_DIR = ROOT / "tests" / "fixtures"
+
+
+def test_gross_generation_loss_conservation():
+    gross = gross_generation_for_losses(100.0, 10.0)
+    assert pytest.approx(gross * 0.90, rel=1e-6) == 100.0
+
+
+def test_physical_copper_mass_conservation():
+    assumptions = load_assumptions(ASSUMPTIONS_PATH)
+    res = compute_physical_requirements(
+        announced_new_gw=100.0,
+        generation_mix_primary="solar",
+        announced_transmission_km=10000.0,
+        grid_loss_pct=5.0,
+        domestic_lpt_capacity_mva_yr=20000.0,
+        horizon_years=7,
+        engineering_defaults=assumptions["engineering_defaults"],
+    )
+    expected_total = res.copper_generation_kt + res.copper_transmission_kt + res.copper_transformers_kt
+    assert pytest.approx(res.total_copper_demand_kt, abs=0.01) == expected_total
+    assert res.net_primary_copper_required_kt < res.total_copper_demand_kt
+    assert 0.0 <= res.lpt_capacity_deficit_ratio <= 1.0
+
+
+def test_control_lag_monotonicity_under_higher_friction():
+    assumptions = load_assumptions(ASSUMPTIONS_PATH)
+    params = assumptions["control_lag_parameters"]
+
+    low_friction = compute_control_lag(
+        median_permitting_months=12.0,
+        transformer_lead_time_months=16.0,
+        base_construction_months=24.0,
+        court_injunction_active=False,
+        raw_budget_execution_ratio=0.95,
+        electricity_cpi_yoy_pct=1.0,
+        median_wage_growth_yoy_pct=4.0,
+        months_to_election=36.0,
+        historical_freeze_count_10yr=0,
+        horizon_months=84.0,
+        params=params,
+    )
+    high_friction = compute_control_lag(
+        median_permitting_months=60.0,
+        transformer_lead_time_months=48.0,
+        base_construction_months=24.0,
+        court_injunction_active=True,
+        raw_budget_execution_ratio=0.65,
+        electricity_cpi_yoy_pct=9.0,
+        median_wage_growth_yoy_pct=2.0,
+        months_to_election=10.0,
+        historical_freeze_count_10yr=3,
+        horizon_months=84.0,
+        params=params,
+    )
+    assert high_friction.tariff_freeze_probability > low_friction.tariff_freeze_probability
+    assert high_friction.expected_delay_beyond_base_months > low_friction.expected_delay_beyond_base_months
+    assert high_friction.physically_realizable_share < low_friction.physically_realizable_share
+
+
+def test_provenance_hashing_and_tamper_detection(tmp_path: Path):
+    raw_dir = tmp_path / "raw"
+    proc_dir = tmp_path / "processed"
+    raw_dir.mkdir()
+    proc_dir.mkdir()
+
+    sample_pdf = raw_dir / "official_budget_2026.pdf"
+    sample_pdf.write_bytes(b"%PDF-1.4\nSample official government budget record\n")
+    registry = tmp_path / "sources_registry.csv"
+
+    register_raw_file(
+        registry_path=registry,
+        raw_file_path=sample_pdf,
+        source_id="GOV_BUDGET_2026",
+        country="Testland",
+        agency="Ministry of Finance",
+        document_title="Annual Capital Budget 2026",
+        publication_date="2026-02-01",
+        url="https://example.invalid/budget2026.pdf",
+    )
+
+    pd.DataFrame([{"country": "Testland", "source_id": "GOV_BUDGET_2026"}]).to_csv(
+        proc_dir / "country_targets.csv", index=False
+    )
+    assert verify_provenance(registry, proc_dir, raw_dir=raw_dir) == []
+
+    # Tampering with the raw file must trigger a SHA-256 verification error
+    sample_pdf.write_bytes(b"%PDF-1.4\nAltered content\n")
+    tamper_errors = verify_provenance(registry, proc_dir, raw_dir=raw_dir)
+    assert any("SHA-256 mismatch" in err for err in tamper_errors)
+
+    # Referencing an unregistered source_id must fail verification
+    pd.DataFrame([{"country": "Testland", "source_id": "UNREGISTERED_ID"}]).to_csv(
+        proc_dir / "country_targets.csv", index=False
+    )
+    id_errors = verify_provenance(registry, proc_dir)
+    assert any("unregistered source_id" in err for err in id_errors)
+
+
+def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
+    out_data = tmp_path / "out_data"
+    scores_df, scenarios_df = run_model(
+        processed_dir=FIXTURES_DIR / "processed",
+        assumptions_path=ASSUMPTIONS_PATH,
+        output_dir=out_data,
+    )
+    assert len(scores_df) == 3
+    assert len(scenarios_df) == 9
+
+    # Confirm deterministic Monte Carlo reproducibility
+    scores_repeat, _ = run_model(
+        processed_dir=FIXTURES_DIR / "processed",
+        assumptions_path=ASSUMPTIONS_PATH,
+        output_dir=out_data,
+    )
+    pd.testing.assert_frame_equal(scores_df.reset_index(drop=True), scores_repeat.reset_index(drop=True))
+
+    # Run integrity gate on computed outputs
+    errors = verify_model_outputs(
+        registry_path=FIXTURES_DIR / "sources_registry.csv",
+        processed_dir=out_data,
+        require_computed_outputs=True,
+    )
+    assert errors == []
+
+    # Export live-formula Excel workbook and confirm live formulas exist
+    xlsx_path = tmp_path / "execution_gap_model.xlsx"
+    export_live_excel(
+        assumptions_path=ASSUMPTIONS_PATH,
+        scores_csv=out_data / "country_scores_2026_2032.csv",
+        scenarios_csv=out_data / "scenario_deficits.csv",
+        registry_csv=FIXTURES_DIR / "sources_registry.csv",
+        output_xlsx=xlsx_path,
+    )
+    wb = openpyxl.load_workbook(xlsx_path, data_only=False)
+    ws_scores = wb["Execution_Lag_Score"]
+    assert str(ws_scores["F2"].value).startswith("=ROUND(")
+    assert str(ws_scores["K2"].value).startswith("=ROUND(")
+    assert str(wb["Assumptions"]["B8"].value) == "=SUM(B4:B7)"
+
+    # Generate 300 DPI PNG + SVG charts
+    charts_dir = tmp_path / "charts"
+    chart_files = generate_all_charts(
+        scores_csv=out_data / "country_scores_2026_2032.csv",
+        scenarios_csv=out_data / "scenario_deficits.csv",
+        output_dir=charts_dir,
+    )
+    assert len(chart_files) == 6
+    assert all(p.exists() and p.stat().st_size > 1000 for p in chart_files)
+
+    # Build 1-page Executive Macro Brief PDF and check file size (<1 MB)
+    brief_pdf = tmp_path / "Executive_Macro_Brief_1Page.pdf"
+    build_executive_brief(
+        scores_csv=out_data / "country_scores_2026_2032.csv",
+        triggers_csv=FIXTURES_DIR / "processed" / "policy_triggers_watchlist.csv",
+        chart_png=charts_dir / "chart_01_announced_vs_realizable_gw.png",
+        output_pdf=brief_pdf,
+    )
+    assert brief_pdf.exists()
+    assert 5_000 < brief_pdf.stat().st_size < 1_000_000

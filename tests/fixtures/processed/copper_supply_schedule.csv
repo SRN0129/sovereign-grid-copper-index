@@ -1,0 +1,4 @@
+country,project_or_region,stage,announced_start_year,historical_avg_slippage_years,annual_copper_output_kt,ore_grade_pct,smelter_utilization_pct,water_or_power_constraint_flag,source_id,notes
+Synthetic_Alpha,North Basin,operating,2026,2.5,140.0,0.45,78.0,1,TEST_SYNTH_001,Synthetic fixture
+Synthetic_Beta,Eastern Smelter Belt,operating,2026,0.8,820.0,0.55,91.0,0,TEST_SYNTH_002,Synthetic fixture
+Synthetic_Gamma,Andean Corridor,expansion,2027,4.2,690.0,0.62,80.0,1,TEST_SYNTH_003,Synthetic fixture

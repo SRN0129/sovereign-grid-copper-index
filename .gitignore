@@ -1,0 +1,24 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets and local environment variables
+.env
+.env.local
+
+# Optional large raw archives (track registry CSV and .gitkeep; keep giant PDFs/ZIPs out of git history unless intentionally added)
+data/raw/**/*.zip
+data/raw/**/*.tar.gz
+*.tmp
+~$*.xlsx

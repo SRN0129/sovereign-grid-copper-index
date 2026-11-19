@@ -1,0 +1,9 @@
+{
+  "project": "sovereign-grid-copper-index",
+  "current_phase": "Step 0 Complete, Ready for Step 1",
+  "repository_visibility": "private",
+  "github_repo": "SRN0129/sovereign-grid-copper-index",
+  "completed_steps": ["Step 0"],
+  "next_step": "Step 1: Lock the 5 target countries and ingest verified IEA/USGS engineering ratios and official national grid targets.",
+  "last_updated": "2026-11-19"
+}

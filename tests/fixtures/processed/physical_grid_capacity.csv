@@ -1,0 +1,4 @@
+country,year,active_queue_gw,historical_completion_rate_pct,transformer_lead_time_months,switchgear_lead_time_months,domestic_lpt_capacity_mva_yr,required_lpt_capacity_mva_yr,grid_loss_pct,source_id,notes
+Synthetic_Alpha,2026,950.0,22.0,44.0,30.0,28000,62000,6.5,TEST_SYNTH_001,Synthetic fixture
+Synthetic_Beta,2026,640.0,68.0,18.0,14.0,145000,110000,5.2,TEST_SYNTH_002,Synthetic fixture
+Synthetic_Gamma,2026,110.0,41.0,36.0,24.0,6000,15500,9.8,TEST_SYNTH_003,Synthetic fixture

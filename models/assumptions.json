@@ -1,0 +1,76 @@
+{
+  "model_version": "0.1.0",
+  "horizon_years": [2026, 2027, 2028, 2029, 2030, 2031, 2032],
+  "index_weights": {
+    "P_phys": 0.30,
+    "G_reg": 0.30,
+    "F_budget": 0.20,
+    "S_social": 0.20
+  },
+  "normalization_bounds": {
+    "transformer_lead_time_months": [12.0, 60.0],
+    "queue_non_completion_pct": [10.0, 90.0],
+    "lpt_capacity_deficit_ratio": [0.0, 0.70],
+    "median_permitting_months": [6.0, 84.0],
+    "budget_execution_shortfall_pct": [0.0, 60.0],
+    "social_disruption_incidents_yr": [0.0, 40.0],
+    "electricity_cpi_minus_wage_pct": [-2.0, 10.0]
+  },
+  "engineering_defaults": {
+    "copper_tonnes_per_mw_generation": {
+      "solar": 4.2,
+      "wind_onshore": 3.5,
+      "wind_offshore": 8.0,
+      "gas": 1.1,
+      "nuclear": 1.5,
+      "mixed_grid": 3.8
+    },
+    "copper_tonnes_per_km_hv_transmission": 12.0,
+    "copper_tonnes_per_mva_transformer": 0.22,
+    "mva_transformer_per_gw_expansion": 2400.0,
+    "secondary_scrap_recovery_rate": 0.32,
+    "base_construction_months": 24.0
+  },
+  "control_lag_parameters": {
+    "election_window_months": 18.0,
+    "tariff_freeze_logistic_k": 0.65,
+    "tariff_freeze_cpi_threshold_pct": 2.5,
+    "tariff_freeze_capex_penalty_pct": 0.22,
+    "court_injunction_expected_delay_months": 14.0,
+    "hardware_overlap_factor": 0.50
+  },
+  "scenarios": {
+    "baseline": {
+      "label": "Baseline",
+      "demand_growth_multiplier": 1.00,
+      "permitting_delay_multiplier": 1.00,
+      "hardware_lead_multiplier": 1.00,
+      "budget_disbursement_multiplier": 1.00,
+      "export_control_supply_haircut_pct": 0.00
+    },
+    "tight_policy": {
+      "label": "Tight Policy and Export Controls",
+      "demand_growth_multiplier": 1.15,
+      "permitting_delay_multiplier": 1.25,
+      "hardware_lead_multiplier": 1.20,
+      "budget_disbursement_multiplier": 0.90,
+      "export_control_supply_haircut_pct": 0.12
+    },
+    "social_fiscal_backlash": {
+      "label": "Social and Fiscal Backlash",
+      "demand_growth_multiplier": 0.95,
+      "permitting_delay_multiplier": 1.45,
+      "hardware_lead_multiplier": 1.15,
+      "budget_disbursement_multiplier": 0.72,
+      "export_control_supply_haircut_pct": 0.18
+    }
+  },
+  "monte_carlo": {
+    "n_trials": 1000,
+    "random_seed": 20261119,
+    "demand_sigma_pct": 0.10,
+    "permitting_sigma_pct": 0.20,
+    "hardware_sigma_pct": 0.15,
+    "budget_sigma_pct": 0.12
+  }
+}

@@ -1,0 +1,4 @@
+country,trigger_id,observable_event,current_status,expected_decision_window,direction_if_triggered,lag_score_impact_points,primary_verification_source
+Synthetic_Alpha,T01,Federal transmission siting reform bill final vote,In committee,2026 Q4,-Lag,-8.0,Official Legislative Gazette
+Synthetic_Beta,T02,Refined copper and transformer export quota revision,Draft rule,2027 Q1,+Lag,+9.5,Ministry of Commerce Bulletin
+Synthetic_Gamma,T03,Supreme court ruling on water rights injunction for copper corridor,Pending appeal,2026 Q4,-Lag,-11.0,Supreme Court Public Docket

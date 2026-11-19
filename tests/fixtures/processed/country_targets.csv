@@ -1,0 +1,4 @@
+country,year,announced_new_gw,generation_mix_primary,announced_transmission_km,announced_grid_budget_usd_bn,source_id,notes
+Synthetic_Alpha,2026,180.0,solar,22000,95.0,TEST_SYNTH_001,Synthetic fixture only
+Synthetic_Beta,2026,320.0,mixed_grid,48000,210.0,TEST_SYNTH_002,Synthetic fixture only
+Synthetic_Gamma,2026,45.0,wind_onshore,8500,28.0,TEST_SYNTH_003,Synthetic fixture only

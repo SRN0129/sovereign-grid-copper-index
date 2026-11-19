@@ -1,0 +1,4 @@
+country,year,event_category,target_asset_type,incident_count,stalled_gw_or_kt_copper,court_injunction_flag,source_id,notes
+Synthetic_Alpha,2025,zoning_lawsuit,transmission,14,18.0,1,TEST_SYNTH_001,Synthetic fixture
+Synthetic_Beta,2025,local_dispute,substation,3,2.0,0,TEST_SYNTH_002,Synthetic fixture
+Synthetic_Gamma,2025,community_blockade,mine,29,340.0,1,TEST_SYNTH_003,Synthetic fixture
