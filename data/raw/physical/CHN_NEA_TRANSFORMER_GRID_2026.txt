@@ -1,0 +1,13 @@
+SOURCE_ID: CHN_NEA_TRANSFORMER_GRID_2026
+AGENCY: National Energy Administration (NEA), State Grid Corporation of China (SGCC), and China Electrical Equipment Industry Data
+DOCUMENT_TITLE: National Grid Operational Statistics and China Power Transformer Capacity Assessment (2025 to 2026)
+PUBLICATION_DATE: 2026-03-01
+CANONICAL_URL: https://www.nea.gov.cn/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- China share of global transformer manufacturing capacity: >60%
+- Total annual Chinese transformer output: >2.1 to 2.2 billion kVA (2,100,000+ MVA/yr; LPT/utility-class share ~900,000 MVA/yr vs ~737,300 MVA/yr domestic requirement -> net structural exporter)
+- Tier-1 supplier lead times (TBEA, China XD Electric, Sieyuan Electric): 3 to 12 months standard (11 months average LPT; 9 months HV switchgear)
+- Active planned/queued renewable + storage projects under central allocation: ~1,200 GW; historical grid realization/completion rate ~72%
+- China overall T&D electrical grid loss rate: 5.2% (4.5% to 6.0%)
+NOTES: Documents China's decisive hardware-manufacturing surplus and short lead times compared to Western grids.

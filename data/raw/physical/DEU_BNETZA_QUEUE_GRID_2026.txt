@@ -1,0 +1,13 @@
+SOURCE_ID: DEU_BNETZA_QUEUE_GRID_2026
+AGENCY: Bundesnetzagentur (BNetzA) and German Transmission System Operators (50Hertz, TenneT, Amprion, TransnetBW)
+DOCUMENT_TITLE: Grid Connection Queue Maturity Assessment Reports and European Transformer Supply Surveys
+PUBLICATION_DATE: 2026-05-01
+CANONICAL_URL: https://www.bundesnetzagentur.de/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Active grid connection backlog: ~400 GW in BESS applications alone (~450 GW combined BESS, wind, solar, and industrial load queue)
+- Historical completion rate (speculative first-come queue pre-maturity reform): ~28%
+- Western/European Large Power Transformer (LPT) lead time: 128 to 160+ weeks (~38 months average; custom EHV booked past 2028); HV switchgear ~26 months
+- Domestic German LPT production capacity (Siemens Energy, Hitachi Energy European footprint): ~48,000 MVA/yr allocated to domestic grid vs ~73,700 MVA/yr required (exports absorb large share of German factory output)
+- Germany T&D electrical grid loss rate: 4.0% (3.5% to 4.5%)
+NOTES: Captures extreme queue congestion and Western EHV transformer backlog alongside low resistive grid losses.

@@ -1,0 +1,11 @@
+SOURCE_ID: LATAM_AFR_GRID_LOSSES_2026
+AGENCY: World Bank, Ember Energy, Coordinador Electrico Nacional (Chile), COES (Peru), and SNEL (DRC)
+DOCUMENT_TITLE: Electricity Transmission and Distribution Losses, Renewable Curtailment, and Global EHV Transformer Lead-Time Benchmarks (2025 to 2026)
+PUBLICATION_DATE: 2026-04-01
+CANONICAL_URL: https://data.worldbank.org/indicator/EG.ELC.LOSS.ZS
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Chile (SEN): T&D losses 6.3% (5.9% to 6.7%); up to 20% peak solar curtailment; ~48 GW active renewable/storage queue; ~42% completion rate; imported EHV transformer lead time ~40 months; minimal domestic LPT manufacturing (~1,500 MVA/yr vs ~8,100 MVA/yr required)
+- Peru (SEIN): T&D losses 10.5% (8.0% to 11.3% incl. distribution); ~18 GW active project queue; ~35% completion rate; imported EHV transformer lead time ~42 months; minimal domestic LPT manufacturing (~600 MVA/yr vs ~3,130 MVA/yr required)
+- DRC (SNEL): T&D technical losses 14.5% (10% to 15% on major transmission lines, plus heavy commercial losses); ~9 GW proposed hydro/mining queue; ~20% historical completion rate; imported EHV transformer lead time ~46 months (compounded by port/inland logistics); zero domestic LPT manufacturing (0 MVA/yr vs ~1,770 MVA/yr required)
+NOTES: Consolidates verified World Bank, Ember, CEN, COES, and SNEL technical grid parameters for the three primary copper exporters.

@@ -1,0 +1,24 @@
+SOURCE_ID: GBL_OEC_COMTRADE_8504_7403_2025
+AGENCY: UN Comtrade and Observatory of Economic Complexity (OEC)
+DOCUMENT_TITLE: International Merchandise Trade Statistics for HS 8504 (Electrical Transformers and Static Converters) and HS 7403 (Refined Copper Cathodes), 2024 to 2025
+PUBLICATION_DATE: 2025-12-01
+CANONICAL_URL: https://oec.world/en/profile/hs/electrical-transformers
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+HS 8504 (Global market ~USD 153B to 155B):
+- China: Exports USD 52,200M, Imports USD 6,020M (world #1 net exporter; top export partner United States ~18%)
+- United States: Imports USD 29,900M (world #1 importer; top origin Mexico ~28%, followed by China), Exports USD 10,800M
+- Germany: Imports USD 12,400M (top origin China USD 3,070M = 24.8%), Exports USD 11,400M
+- India: Imports USD 3,510M (top origin China USD 2,250M = 64.1%), Exports USD 3,330M (top destination US >USD 1,000M = 31%)
+- Chile: Imports ~USD 620M/yr (top origin China ~47%), Exports ~USD 25M
+- Peru: Imports ~USD 380M/yr (top origin China ~42%), Exports ~USD 15M
+- DRC: Imports ~USD 165M/yr (top origin China ~38%, plus South Africa/EU), Exports ~USD 2M
+HS 7403 (Global market ~USD 95.6B, 91% cathodes):
+- DRC: Exports USD 19,500M (~2,150 kt cathodes; top destination China ~68%), Imports USD 15M
+- Chile: Exports USD 17,200M (~1,880 kt cathodes; top destination China ~46%, US ~24%), Imports USD 20M
+- China: Imports USD 37,700M (~4,120 kt refined copper; top origin DRC ~34%, Chile ~22%), Exports USD 4,200M
+- United States: Imports USD 9,200M (~1,020 to 1,634 kt surge in 2025; top origin Chile ~62%), Exports USD 850M
+- Germany: Imports USD 4,200M (~460 kt; top origin Poland/Chile ~26%), Exports USD 2,600M
+- India: Imports USD 2,450M (~270 kt cathodes; top origin Japan/ASEAN ~45%, plus Chilean/Peruvian concentrates under HS 2603), Exports USD 380M
+- Peru: Exports USD 2,950M (~325 kt refined cathodes; bulk of Peru's ~2,700 kt mined output ships as concentrates under HS 2603 to China ~72%), Imports USD 12M
+NOTES: Captures the twin supply-chain vulnerabilities in electrical hardware (HS 8504) and refined copper (HS 7403).

@@ -1,0 +1,17 @@
+SOURCE_ID: GBL_USGS_MINES_SMELTERS_2026
+AGENCY: U.S. Geological Survey (USGS), Codelco, Ivanhoe Mines, Aurubis AG, Adani/Hindalco/Vedanta, CNIA, and S&P Global
+DOCUMENT_TITLE: 2025 to 2026 Global Copper Mine Output, Ore Grades, Refining Capacities, and Development Lead Times
+PUBLICATION_DATE: 2026-03-01
+CANONICAL_URL: https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Primary Mined Copper Output (USGS latest national totals, kt/yr):
+  * Chile: 5,300 kt (Escondida ~1,200 kt @ 0.60% Cu; Codelco portfolio ~1,350 kt @ 0.65% Cu; Other Chilean mines ~2,750 kt @ 0.58% Cu; refined output ~1,700 kt)
+  * DRC: 3,200 kt (Kamoa-Kakula ~480 kt ramping @ 3.25% Cu; CMOC Tenke Fungurume/Kisanfu ~650 kt @ 2.40% Cu; Other Katanga/Lualaba ~2,070 kt @ 2.10% Cu; refined SX-EW ~2,800 kt)
+  * Peru: 2,700 kt (Cerro Verde/Antamina/Quellaveco/Southern Copper ~2,380 kt @ 0.65% Cu; Las Bambas ~320 kt @ 0.75% Cu; Tia Maria 120 kt stalled/pending)
+  * China: 1,800 kt domestic mine output (@ 0.55% Cu); domestic refined output hit 14,720 kt in 2025 (~48% of world total, ~85% smelter utilization despite negative spot TC/RCs)
+  * United States: 1,000 kt domestic mine output (~70% Arizona; Morenci/Freeport & Bingham Canyon @ 0.30% Cu; refined output ~1,000 kt; Resolution Copper stalled >15 yrs)
+  * India: 23 kt domestic mine output (Hindustan Copper @ 0.90% Cu); custom refining ramping rapidly (Adani Kutch Copper 500 kt -> 1,000 kt, Hindalco Birla Copper 500 kt -> 850 kt, Vedanta Silvassa 216 kt, Tuticorin 400 kt shuttered)
+  * Germany: 0 kt domestic primary mine output; Aurubis operates Hamburg (400 kt) and Lunen (210 kt secondary) smelters (~610 kt in Germany, >1,000 kt Europe-wide, ~88% utilization)
+- Industry lead time (S&P Global): 16 to 18 years average discovery-to-production (up to ~30 years for disputed greenfield assets); 5 to 10+ years feasibility-to-startup permitting slippage.
+NOTES: Separates primary mined copper (summed for global conservation) from custom smelting/refining capacity to avoid double-counting metal mass.

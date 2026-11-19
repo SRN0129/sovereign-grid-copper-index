@@ -1,0 +1,13 @@
+SOURCE_ID: IND_IEEMA_CEA_GRID_2026
+AGENCY: Indian Electrical and Electronics Manufacturers Association (IEEMA), CEA, and CTUIL
+DOCUMENT_TITLE: Indian Power Equipment Industry Performance Review, CEA Transformation Reports, and PIB RDSS AT&C Loss Releases
+PUBLICATION_DATE: 2026-03-01
+CANONICAL_URL: https://ieema.org/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- National AT&C loss rate (PIB/Power Ministry): 15.04%; inter-state transmission loss ~3.5% to 4.0% (total technical T&D loss baseline modeled at 13.0%)
+- Active ISTS/renewable connectivity queue: ~150 GW active connectivity pipeline (20 to 50 GW experiencing transmission evacuation delays averaging 4 to 5 months beyond schedule)
+- Historical grid/renewable project completion rate: ~58% (higher than US due to central ISTS bidding, constrained by state DISCOM PPA/RoW delays)
+- Power transformer domestic capacity & output: annual additions >110,000 MVA/yr, order book >200,000 MVA (domestic power/LPT capacity ~125,000 MVA/yr vs ~140,100 MVA/yr required under NEP 2026 to 2032)
+- Power transformer lead time: stretched from 6-9 months to 18 months (up to 24 months for EHV) driven by CRGO electrical steel import constraints; HV switchgear ~14 months
+NOTES: Primary physical grid and transformer manufacturing record for India.

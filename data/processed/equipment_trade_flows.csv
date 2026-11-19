@@ -1,1 +1,15 @@
 country,year,hs_code,commodity_label,import_volume_tonnes,export_volume_tonnes,import_value_usd_mn,export_value_usd_mn,top_partner_country,top_partner_share_pct,source_id
+China,2025,8504,Electrical transformers and static converters,285000.0,2610000.0,6020.0,52200.0,United States,18.0,GBL_OEC_COMTRADE_8504_7403_2025
+United States,2025,8504,Electrical transformers and static converters,1495000.0,540000.0,29900.0,10800.0,Mexico,28.0,GBL_OEC_COMTRADE_8504_7403_2025
+Germany,2025,8504,Electrical transformers and static converters,620000.0,570000.0,12400.0,11400.0,China,24.8,GBL_OEC_COMTRADE_8504_7403_2025
+India,2025,8504,Electrical transformers and static converters,195000.0,185000.0,3510.0,3330.0,China,64.1,GBL_OEC_COMTRADE_8504_7403_2025
+Chile,2025,8504,Electrical transformers and static converters,38000.0,1500.0,620.0,25.0,China,47.0,GBL_OEC_COMTRADE_8504_7403_2025
+Peru,2025,8504,Electrical transformers and static converters,24000.0,900.0,380.0,15.0,China,42.0,GBL_OEC_COMTRADE_8504_7403_2025
+Democratic Republic of the Congo,2025,8504,Electrical transformers and static converters,11000.0,120.0,165.0,2.0,China,38.0,GBL_OEC_COMTRADE_8504_7403_2025
+China,2025,7403,Refined copper and unwrought alloys,4120000.0,460000.0,37700.0,4200.0,Democratic Republic of the Congo,34.0,GBL_OEC_COMTRADE_8504_7403_2025
+United States,2025,7403,Refined copper and unwrought alloys,1020000.0,92000.0,9200.0,850.0,Chile,62.0,GBL_OEC_COMTRADE_8504_7403_2025
+Germany,2025,7403,Refined copper and unwrought alloys,460000.0,285000.0,4200.0,2600.0,Poland,26.0,GBL_OEC_COMTRADE_8504_7403_2025
+India,2025,7403,Refined copper and unwrought alloys,270000.0,42000.0,2450.0,380.0,Japan,45.0,GBL_OEC_COMTRADE_8504_7403_2025
+Chile,2025,7403,Refined copper and unwrought alloys,2200.0,1880000.0,20.0,17200.0,China,46.0,GBL_OEC_COMTRADE_8504_7403_2025
+Peru,2025,7403,Refined copper and unwrought alloys,1300.0,325000.0,12.0,2950.0,China,72.0,GBL_OEC_COMTRADE_8504_7403_2025
+Democratic Republic of the Congo,2025,7403,Refined copper and unwrought alloys,1600.0,2150000.0,15.0,19500.0,China,68.0,GBL_OEC_COMTRADE_8504_7403_2025

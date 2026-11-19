@@ -1,0 +1,15 @@
+SOURCE_ID: USA_LBNL_WOODMAC_QUEUE_2026
+AGENCY: Lawrence Berkeley National Laboratory (LBNL), Wood Mackenzie, and U.S. DOE
+DOCUMENT_TITLE: Queued Up 2026 Edition (Data Through End-2025) and North American Power Transformer Supply Chain Analysis
+PUBLICATION_DATE: 2026-04-01
+CANONICAL_URL: https://emp.lbl.gov/queues
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Active U.S. interconnection queue (end-2025): 2,060 GW across ~8,200 generation and storage projects
+- Historical completion rate (2000 to 2020 requests completed by end-2025): 13.0% (75% withdrawn)
+- Median duration from interconnection request to commercial operation (2025 projects): 61 months (>5 years)
+- Large Power Transformer (LPT) and GSU average lead time: 128 to 160+ weeks (~36 months average; custom EHV up to 48 to 60 months)
+- High-voltage switchgear lead time: ~24 months
+- U.S. LPT import dependence: ~80% imported; sustained ~30% national supply deficit (~55,000 MVA/yr domestic LPT capacity vs ~193,500 MVA/yr required under 2026 to 2032 targets)
+- U.S. average T&D grid losses (EIA): ~5.0%
+NOTES: Primary physical grid queue and transformer deficit record for United States.
