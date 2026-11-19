@@ -1,0 +1,15 @@
+SOURCE_ID: USA_DOE_GRIP_SPARK_NEPA_2026
+AGENCY: U.S. Department of Energy (DOE), Bureau of Land Management (BLM), and U.S. Forest Service (USFS)
+DOCUMENT_TITLE: IIJA GRIP Disbursements, SPARK Reconductoring Initiative (March 2026), and Federal NEPA/EIS Timelines
+PUBLICATION_DATE: 2026-03-20
+CANONICAL_URL: https://www.energy.gov/gdo/grid-resilience-and-innovation-partnerships-grip-program
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- DOE GRIP (IIJA): USD 10.5B authorized (FY22 to FY26), USD 6.0 to 7.06B selected, partially restructured/canceled in 2025, remaining USD 1.9B relaunched as SPARK (March 2026) targeting existing-corridor reconductoring
+- Blended U.S. federal + utility transmission capex execution (FY2025): USD 75.0B announced/planned, USD 62.0B appropriated/approved by PUCs, USD 48.5B actually disbursed (64.7% execution); investor-owned utility net margin ~8.5%; direct federal tariff subsidy ~0.08% of GDP
+- Real NEPA/EIS and permitting cases:
+  * SunZia Southwest Transmission (NM to AZ): 192 months (>16 years) before May 2023 BLM NEPA Record of Decision
+  * TransWest Express (WY to NV): 168 months (~14 years) multi-state federal and state permitting
+  * Resolution Copper (Arizona): 156 months elapsed (>7 years USFS Final EIS alone; still litigated over tribal and public land exchange)
+  * FERC/Existing-ROW Reconductoring (SPARK class): 30 months (faster path avoiding greenfield NEPA)
+NOTES: Shows why U.S. policy pivoted from greenfield transmission lines to reconductoring existing rights-of-way.

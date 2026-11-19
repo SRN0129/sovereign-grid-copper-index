@@ -1,0 +1,14 @@
+SOURCE_ID: COD_SNEL_WB_INGA_AUDIT_2026
+AGENCY: World Bank (IDA / EASE), African Development Bank, and DRC Ministry of Mines / SNEL
+DOCUMENT_TITLE: SNEL Governance and Financial Deficit Assessment, Inga 3 Decade-Long Procurement History, and 2025 to 2026 Mineral Export Controls
+PUBLICATION_DATE: 2026-04-15
+CANONICAL_URL: https://www.worldbank.org/en/country/drc
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- SNEL utility solvency: Chronic severe operating deficit (estimated net margin -18.0%), low collection rates, heavy unpaid public institution arrears; public grid capital disbursement averages ~38% of announced multilateral/state commitments (USD 0.85B announced, USD 0.50B appropriated/committed, USD 0.32B disbursed); implicit utility/fiscal subsidy burden ~1.40% of GDP
+- Real procurement and permitting cases:
+  * Inga 3 Hydropower Project (3.0 to 4.8 GW): 132 months elapsed (>11 years since mid-2010s consortium procurement; Spanish ACS exit, World Bank pauses, now back in USD 250M prep phase)
+  * Inga to Katanga HVDC Line Rehabilitation: 68 months delayed by SNEL financing shortfalls and procurement disputes
+  * Inga II Turbine 5 Private Refurbishment (SNEL + Ivanhoe Mines): 28 months (privately funded bypass delivering 50 MW to Kamoa-Kakula)
+- Export control status (export_control_flag = 1): President Tshisekedi enforced sweeping cobalt export halt and strict quotas alongside mandatory copper export revenue audits
+NOTES: Highlights extreme divergence between state-led procurement (>11 yrs) and private miner-financed grid repairs (28 months).

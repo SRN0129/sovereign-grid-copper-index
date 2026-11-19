@@ -1,0 +1,13 @@
+SOURCE_ID: PER_MINEM_SENACE_MEF_2026
+AGENCY: Ministry of Energy and Mines (MINEM), SENACE, Peru Mining Council, and Ministry of Economy and Finance (MEF)
+DOCUMENT_TITLE: MEF Consulta Amigable Budget Execution, Mining Council Resolution No. 236-2026-MINEM/CM (Tia Maria), and SENACE EIA Timelines
+PUBLICATION_DATE: 2026-03-30
+CANONICAL_URL: https://www.gob.pe/minem
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Public investment execution (MEF Consulta Amigable): Peru budgets ~5% of GDP to public investment, yet energy/subnational capex execution fluctuates sharply (~30-35% mid-year Jan-May pace; ~62% annual energy/grid capital disbursement ratio: USD 0.45B announced, USD 0.38B appropriated, USD 0.28B disbursed); regional utility margins ~1.8%; social electricity fund (FISE/FOSE) ~0.20% of GDP
+- Real SENACE/MINEM permitting cases:
+  * Tia Maria Copper Project (Southern Copper, USD 1.8B): 144+ months total legal/permitting stall; MINEM Oct 2025 exploitation permit annulled by Mining Council in March 2026 (Resolution No. 236-2026-MINEM/CM)
+  * Zafranal Copper Project (Teck/Mitsubishi, USD 1.26B): 48 months SENACE EIA approval and ITS technical modifications
+  * Southern 500 kV Mining Corridor Transmission Packages (ProInversion): 44 months concession, environmental, and right-of-way easement cycle
+NOTES: Documents judicial and administrative permit reversal risk in Peru's southern mining and power corridors.

@@ -1,0 +1,15 @@
+SOURCE_ID: CHN_SGCC_NDRC_MOFCOM_2026
+AGENCY: State Grid Corporation of China (SGCC), NDRC, MOFCOM, S&P Global Ratings, and Fitch Ratings
+DOCUMENT_TITLE: SGCC FY2025 Capex Execution, Credit Ratings, UHV Line Approval Timelines, and Critical Mineral Export Controls
+PUBLICATION_DATE: 2026-03-10
+CANONICAL_URL: https://www.sasac.gov.cn/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- SGCC FY2025 actual capex exceeded RMB 650 billion (~USD 89.0B), achieving ~96% execution vs annual plan (~USD 108B national announced grid capex, USD 106B approved, USD 102B disbursed = 94.4% execution)
+- SGCC financial health: S&P A+ / Fitch A ratings on >USD 550B revenue, ~2.4% regulated net margin; industrial/residential cross-subsidy burden ~0.25% of GDP
+- Real NDRC UHV permitting cases:
+  * Longdong to Shandong UHVDC: ~14 months NDRC approval cycle (commissioned mid-2025)
+  * Jinshang to Hubei UHVDC: ~16 months NDRC approval and siting clearance
+  * Provincial 500 kV Wind-Solar Base Corridors: ~12 months centralized land/environmental clearance
+- Export control status (export_control_flag = 1): Active MOFCOM export controls on gallium, germanium, graphite, antimony, and strategic processing technologies
+NOTES: Demonstrates extreme central execution speed combined with active strategic export-control leverage.

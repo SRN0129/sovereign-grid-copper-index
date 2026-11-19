@@ -1,0 +1,15 @@
+SOURCE_ID: CHL_SEA_SEIA_PEC_2026
+AGENCY: Servicio de Evaluacion Ambiental (SEA / SEIA), Chilean Ministry of Energy, and Fitch Ratings
+DOCUMENT_TITLE: SEIA Empirical Approval Durations, Kimal-Lo Aguirre RCA (November 2025), and PEC Electricity Tariff Stabilization Bonds
+PUBLICATION_DATE: 2026-02-15
+CANONICAL_URL: https://www.sea.gob.cl/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Official SEIA statutory vs actual processing duration: DIAs average 399 days (~13 months vs 60 working days statutory); large mining/grid EIAs average 1,124 days (~37 months vs 120 working days statutory), >97% eventual approval rate
+- PEC Electricity Tariff Freeze Debt: Multi-year post-2019 regulated tariff freezes required ~USD 2.0B in sovereign-backed stabilization bonds (USD 1.4B + USD 562M tranches via Chile Electricity Lux MPC) and Tariff Stabilization Fund (FET) expansions (~0.65% of GDP cumulative fiscal/tariff burden); regulated distribution margins compressed (~2.1%)
+- Grid capex execution (FY2025): USD 1.10B announced, USD 0.96B contracted/appropriated, USD 0.78B disbursed (70.9% execution)
+- Real SEIA permitting cases:
+  * Kimal to Lo Aguirre 1,346 km HVDC: 36 months EIA evaluation including 470-day Indigenous Consultation Process (PCPI); RCA granted Nov 2025
+  * Escondida / El Abra Mega-Mine Water and Desalination Extensions: 44 months average EIA plus sectoral permits
+  * Standard 220 kV Substation / Transmission DIA: 14 months average
+NOTES: Captures the gap between statutory timelines and actual multi-addenda SEIA durations in Chile.

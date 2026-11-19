@@ -1,0 +1,14 @@
+SOURCE_ID: DEU_KTF_BNETZA_SUEDLINK_2026
+AGENCY: Bundesnetzagentur (BNetzA) and German Federal Ministry of Finance (BMF / KTF)
+DOCUMENT_TITLE: Climate and Transformation Fund (KTF) Grid Subsidies and SuedLink Final Planning Approval Orders (October 2025 to 2026)
+PUBLICATION_DATE: 2025-11-15
+CANONICAL_URL: https://www.bundesnetzagentur.de/EN/Areas/Energy/GridExpansion/start.html
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- KTF annual spending envelope: EUR 33.1B (2026) scaling toward EUR 40.3B (2027), including EUR 6.5B federal TSO grid fee subsidy (section 24c EnWG) plus ~EUR 5.4B electricity tax relief (~0.30% of GDP combined power subsidy burden)
+- Annual German transmission/grid capital execution (FY2025): ~USD 24.0B announced, USD 21.5B appropriated/approved, USD 17.8B physically disbursed (74.2% execution); regulated TSO net margin ~4.8%
+- Real Bundesnetzagentur permitting cases:
+  * SuedLink HVDC (15 sections): Final planning approval granted Oct 10, 2025 (~104 months from 2017 federal corridor filing; underground cable mandate due to local landowner opposition)
+  * SuedOstLink HVDC: ~80 months multi-section federal and state approval
+  * North-South 380 kV AC Reinforcement Corridors: ~64 months median permitting across municipal zoning and administrative courts
+NOTES: Documents how legal landowner litigation and undergrounding mandates create multi-year EHV permitting delays in Germany.

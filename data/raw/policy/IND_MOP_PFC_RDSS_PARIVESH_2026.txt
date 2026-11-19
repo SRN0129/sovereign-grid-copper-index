@@ -1,0 +1,16 @@
+SOURCE_ID: IND_MOP_PFC_RDSS_PARIVESH_2026
+AGENCY: Ministry of Power, Power Finance Corporation (PFC), Economic Survey of India, and MoEFCC PARIVESH
+DOCUMENT_TITLE: DISCOM Financial Performance, RDSS Fund Disbursements, and PARIVESH/RoW Transmission Clearance Reviews (2025 to 2026)
+PUBLICATION_DATE: 2026-02-01
+CANONICAL_URL: https://powermin.gov.in/
+RETRIEVED_UTC: 2026-11-19
+VERIFIED_PRIMARY_METRICS:
+- Accumulated historical state DISCOM losses: ~INR 7.08 lakh crore (~USD 84B); aggregate FY PAT recently turned marginally positive (+INR 2,701 crore, ~0.3% net margin, strictly reliant on upfront state subsidy accounting)
+- State electricity subsidy burden: 0.4% to 0.6% of India GDP (0.50% base)
+- RDSS total outlay: INR 3,03,758 crore (extended to March 31, 2028); Central GBS INR 97,631 crore; cumulative central disbursements >INR 37,000 crore (~38% of GBS)
+- Blended Union + State grid capex execution (FY2025): ~USD 11.5B announced, USD 10.2B appropriated, USD 7.8B disbursed (67.8% blended execution: PGCIL ISTS ~88%, state RDSS ~38-55%)
+- Real permitting & RoW cases:
+  * Ladakh 13 GW GEC Phase-II (Pang-Kaithal HVDC): 42 months elapsed (SBWL/NBWL wildlife clearance + 4,700m HVDC FEED review + re-tendering)
+  * Khavda 30 GW Renewable Evacuation ISTS: 24 months (Great Indian Bustard habitat safeguards + district RoW disputes)
+  * State 220 kV Forest Corridor Lines (PARIVESH Stage-I to Stage-II): 32 months (compensatory afforestation land + NPV disputes)
+NOTES: Captures the federal-state execution divergence in India's Concurrent List electricity framework.
