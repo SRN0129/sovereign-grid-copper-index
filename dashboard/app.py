@@ -1,8 +1,11 @@
 """Interactive Streamlit scenario simulator for the Sovereign Grid and Copper Index.
 
-Allows macro portfolio managers and research analysts to override physical demand,
-hardware lead time, permitting lag, and budget execution parameters in real time
-and inspect updated country scores, grid capacity shortfalls, and copper balances.
+Provides macro portfolio managers and research analysts with:
+1. Five live stress-test sliders updating 7-country scores, Ex-China shortfalls, and copper balances
+2. Interactive 56-year historical copper supply-response benchmark (1970 to 2026)
+3. Seven-country geopolitics, internal politics, and behavioral dossiers
+4. Filterable 21-event 12-month falsification watchlist and SHA-256 provenance ledger
+5. Direct 1-click CSV and 6-tab live-formula Excel workbook downloads
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ if str(ROOT) not in sys.path:
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from plotly.subplots import make_subplots
 
 from models.calculate_index import _aggregate_country_inputs, load_assumptions, normalize_bounded
 from models.control_lag import compute_control_lag
@@ -31,6 +35,9 @@ st.set_page_config(
 ASSUMPTIONS_PATH = ROOT / "models" / "assumptions.json"
 DEFAULT_DATA_DIR = ROOT / "data" / "processed"
 FIXTURE_DATA_DIR = ROOT / "tests" / "fixtures" / "processed"
+EXCEL_PATH = ROOT / "models" / "execution_gap_model.xlsx"
+REGISTRY_PATH = ROOT / "data" / "sources_registry.csv"
+DOSSIERS_MD = ROOT / "docs" / "country_political_anthropology_briefs.md"
 
 
 def _resolve_data_dir() -> tuple[Path, bool]:
@@ -43,15 +50,15 @@ def _resolve_data_dir() -> tuple[Path, bool]:
 def main() -> None:
     st.title("Sovereign Grid and Copper Execution Gap Index (2026 to 2032)")
     st.caption(
-        "Physical, electrical hardware, regulatory, fiscal, and social constraint model. "
-        "Adjust the four parameter sliders to stress-test sovereign delivery timelines."
+        "Applied Physical Science, Electronics Engineering, Sovereign Policy Governance, and Political Behavior Model "
+        "(India, United States, China, Germany, Chile, Peru, Democratic Republic of the Congo)"
     )
 
     data_dir, using_demo = _resolve_data_dir()
     if using_demo:
         st.warning(
             "Production tables in data/processed/ are currently empty. "
-            "Displaying the synthetic verification fixture strictly to test interface controls."
+            "Displaying synthetic verification fixtures strictly to test interface controls."
         )
 
     assumptions = load_assumptions(ASSUMPTIONS_PATH)
@@ -137,40 +144,129 @@ def main() -> None:
                 "F_budget": f_budget,
                 "S_social": s_social,
                 "Expected Delay (mo)": lag.expected_delay_beyond_base_months,
+                "Tariff Freeze Prob (%)": round(lag.tariff_freeze_probability * 100.0, 1),
                 "Target GW": round(target_gw, 2),
                 "Realizable GW": realizable_gw,
+                "Realization (%)": round((realizable_gw / target_gw) * 100.0, 1) if target_gw > 0 else 0.0,
                 "Unmet GW Gap": round(target_gw - realizable_gw, 2),
                 "Primary Copper Req (kt)": phys.net_primary_copper_required_kt,
-                "Adjusted Copper Supply (kt)": dom_cu,
-                "Net Copper Balance (kt)": round(dom_cu - phys.net_primary_copper_required_kt, 2),
+                "Adjusted Mined Supply (kt)": dom_cu,
             }
         )
 
     res_df = pd.DataFrame(rows).sort_values("Execution Lag Score", ascending=False)
-
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Aggregate Target Grid Expansion", f"{res_df['Target GW'].sum():,.1f} GW")
-    col2.metric("Aggregate Realizable Grid Capacity", f"{res_df['Realizable GW'].sum():,.1f} GW", delta=f"-{res_df['Unmet GW Gap'].sum():,.1f} GW gap", delta_color="inverse")
-    col3.metric("Aggregate Primary Copper Balance", f"{res_df['Net Copper Balance (kt)'].sum():+,.0f} kt")
-
-    fig = go.Figure()
-    fig.add_trace(go.Bar(name="Target GW", x=res_df["Country"], y=res_df["Target GW"], marker_color="#D9E1E8"))
-    fig.add_trace(go.Bar(name="Physically Realizable GW", x=res_df["Country"], y=res_df["Realizable GW"], marker_color="#1B365D"))
-    fig.update_layout(barmode="group", title="Announced vs. Physically Realizable Grid Capacity (2026 to 2032)", yaxis_title="Gigawatts (GW)")
-    st.plotly_chart(fig, use_container_width=True)
-
-    st.subheader("Country Execution Lag Score and Physical Balance Table")
-    st.dataframe(res_df, use_container_width=True, hide_index=True)
-
-    st.download_button(
-        label="Download Current Scenario Table (CSV)",
-        data=res_df.to_csv(index=False).encode("utf-8"),
-        file_name="scenario_stress_test_output.csv",
-        mime="text/csv",
+    ex_china = res_df[res_df["Country"] != "China"]
+    ex_shortfall_pct = (
+        (ex_china["Unmet GW Gap"].sum() / ex_china["Target GW"].sum()) * 100.0
+        if not ex_china.empty and ex_china["Target GW"].sum() > 0
+        else 0.0
     )
 
-    with st.expander("View Transparent Model Assumptions (assumptions.json)"):
-        st.json(json.loads(ASSUMPTIONS_PATH.read_text(encoding="utf-8")))
+    tab1, tab2, tab3, tab4 = st.tabs(
+        [
+            "1. Scenario Stress-Test Simulator",
+            "2. 56-Year Historical Copper Cycles (1970 to 2026)",
+            "3. Geopolitics, Politics, and Behavioral Dossiers",
+            "4. 21 Falsification Triggers and SHA-256 Audit",
+        ]
+    )
+
+    with tab1:
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("7-Country Target Expansion", f"{res_df['Target GW'].sum():,.1f} GW")
+        c2.metric(
+            "7-Country Realizable Base",
+            f"{res_df['Realizable GW'].sum():,.1f} GW",
+            delta=f"-{res_df['Unmet GW Gap'].sum():,.1f} GW unmet",
+            delta_color="inverse",
+        )
+        c3.metric("Ex-China Execution Shortfall", f"{ex_shortfall_pct:.1f}%")
+        c4.metric("Grid-Only Primary Copper Req", f"{res_df['Primary Copper Req (kt)'].sum():,.0f} kt")
+
+        fig = go.Figure()
+        fig.add_trace(go.Bar(name="Realization Rate (%)", x=res_df["Country"], y=res_df["Realization (%)"], marker_color="#1B365D"))
+        fig.add_trace(go.Bar(name="Execution Lag Score (0-100)", x=res_df["Country"], y=res_df["Execution Lag Score"], marker_color="#B5482A"))
+        fig.update_layout(
+            barmode="group",
+            title="Execution Lag Score vs. Physically Realizable Capacity Share (%)",
+            yaxis_title="Score or Percentage (%)",
+        )
+        st.plotly_chart(fig, use_container_width=True)
+
+        st.subheader("Live Country Constraint and Balance Table")
+        st.dataframe(res_df, use_container_width=True, hide_index=True)
+
+        dl1, dl2 = st.columns(2)
+        with dl1:
+            st.download_button(
+                label="Download Current Scenario Table (CSV)",
+                data=res_df.to_csv(index=False).encode("utf-8"),
+                file_name="scenario_stress_test_output.csv",
+                mime="text/csv",
+            )
+        with dl2:
+            if EXCEL_PATH.exists():
+                st.download_button(
+                    label="Download Audited 6-Tab Live-Formula Excel Workbook (.xlsx)",
+                    data=EXCEL_PATH.read_bytes(),
+                    file_name="execution_gap_model.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
+
+    with tab2:
+        hist_path = data_dir / "historical_cycle_benchmarks.csv"
+        if hist_path.exists():
+            hist_df = pd.read_csv(hist_path).sort_values("year")
+            fig_h = make_subplots(specs=[[{"secondary_y": True}]])
+            fig_h.add_trace(
+                go.Scatter(
+                    x=hist_df["year"],
+                    y=hist_df["real_copper_price_usd_tonne"],
+                    name="Real Copper Price (2010 USD/t)",
+                    mode="lines+markers",
+                    line={"color": "#1B365D", "width": 3},
+                ),
+                secondary_y=False,
+            )
+            fig_h.add_trace(
+                go.Scatter(
+                    x=hist_df["year"],
+                    y=hist_df["supply_response_lag_years"],
+                    name="Measured Supply-Response Lag (Years)",
+                    mode="lines+markers",
+                    line={"color": "#B5482A", "width": 2.5, "dash": "dash"},
+                ),
+                secondary_y=True,
+            )
+            fig_h.update_layout(title="56-Year Historical Real Copper Prices vs. Supply-Response Dead-Time (1970 to 2026)")
+            fig_h.update_yaxes(title_text="Constant 2010 USD / tonne", secondary_y=False)
+            fig_h.update_yaxes(title_text="Supply Lag (Years)", secondary_y=True)
+            st.plotly_chart(fig_h, use_container_width=True)
+            st.dataframe(hist_df, use_container_width=True, hide_index=True)
+
+    with tab3:
+        if DOSSIERS_MD.exists():
+            st.markdown(DOSSIERS_MD.read_text(encoding="utf-8"))
+
+    with tab4:
+        trig_path = data_dir / "policy_triggers_watchlist.csv"
+        if trig_path.exists():
+            trig_df = pd.read_csv(trig_path)
+            sel_countries = st.multiselect(
+                "Filter Falsification Triggers by Country",
+                options=sorted(trig_df["country"].unique().tolist()),
+                default=sorted(trig_df["country"].unique().tolist()),
+            )
+            st.dataframe(
+                trig_df[trig_df["country"].isin(sel_countries)],
+                use_container_width=True,
+                hide_index=True,
+            )
+        if REGISTRY_PATH.exists():
+            st.subheader("Cryptographic Primary-Source Provenance Registry (SHA-256)")
+            st.dataframe(pd.read_csv(REGISTRY_PATH), use_container_width=True, hide_index=True)
+        with st.expander("View Transparent Model Assumptions (assumptions.json)"):
+            st.json(json.loads(ASSUMPTIONS_PATH.read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

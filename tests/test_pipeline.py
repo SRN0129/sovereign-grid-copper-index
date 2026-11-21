@@ -223,3 +223,36 @@ def test_production_7country_outputs_and_excel_integrity():
         assert expected_sheet in wb.sheetnames
     assert str(wb["Execution_Lag_Score"]["F2"].value).startswith("=ROUND(")
     assert str(wb["Assumptions"]["B8"].value) == "=SUM(B4:B7)"
+
+
+def test_step6_publications_and_streamlit_dashboard():
+    """Verify 1-page Executive Brief, 18-page Monograph PDF, 12 charts, and live Streamlit rendering."""
+    import pdfplumber
+    from streamlit.testing.v1 import AppTest
+
+    charts_dir = ROOT / "outputs" / "charts"
+    brief_pdf = ROOT / "outputs" / "reports" / "Executive_Macro_Brief_1Page.pdf"
+    mono_pdf = ROOT / "outputs" / "reports" / "Sovereign_Grid_Copper_Execution_Gap_2026.pdf"
+    mono_md = ROOT / "outputs" / "reports" / "Sovereign_Grid_Copper_Execution_Gap_2026.md"
+
+    if not brief_pdf.exists():
+        pytest.skip("Step 6 reports not yet generated.")
+
+    pngs = list(charts_dir.glob("*.png"))
+    svgs = list(charts_dir.glob("*.svg"))
+    assert len(pngs) == 6
+    assert len(svgs) == 6
+
+    with pdfplumber.open(brief_pdf) as pdf:
+        assert len(pdf.pages) == 1
+    assert brief_pdf.stat().st_size < 1_000_000
+
+    with pdfplumber.open(mono_pdf) as pdf:
+        assert 15 <= len(pdf.pages) <= 22
+    assert mono_md.exists() and mono_md.stat().st_size > 15_000
+
+    # Render Streamlit dashboard headlessly and assert zero runtime exceptions
+    at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=20)
+    at.run()
+    assert not at.exception
+    assert len(at.metric) >= 4
