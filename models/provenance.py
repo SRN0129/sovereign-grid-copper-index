@@ -82,6 +82,8 @@ def verify_provenance(
     ignore_files: Iterable[str] = (
         "country_scores_2026_2032.csv",
         "scenario_deficits.csv",
+        "sensitivity_summary.csv",
+        "policy_triggers_watchlist.csv",
     ),
 ) -> list[str]:
     """Verify source_id integrity across all processed CSV tables and local file hashes.

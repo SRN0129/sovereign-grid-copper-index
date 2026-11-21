@@ -49,6 +49,8 @@ def export_live_excel(
     scenarios_csv: Path,
     registry_csv: Path,
     output_xlsx: Path,
+    triggers_csv: Path | None = None,
+    sensitivity_csv: Path | None = None,
 ) -> Path:
     """Create a multi-tab Excel workbook with live formulas for Execution Lag Scores."""
     with assumptions_path.open("r", encoding="utf-8") as handle:
@@ -57,6 +59,16 @@ def export_live_excel(
     scores_df = pd.read_csv(scores_csv)
     scenarios_df = pd.read_csv(scenarios_csv)
     registry_df = pd.read_csv(registry_csv) if registry_csv.exists() else pd.DataFrame()
+    triggers_df = (
+        pd.read_csv(triggers_csv)
+        if triggers_csv is not None and triggers_csv.exists()
+        else pd.DataFrame()
+    )
+    sens_df = (
+        pd.read_csv(sensitivity_csv)
+        if sensitivity_csv is not None and sensitivity_csv.exists()
+        else pd.DataFrame()
+    )
 
     wb = openpyxl.Workbook()
 
@@ -175,7 +187,29 @@ def export_live_excel(
             ws_scen.cell(row=r_idx, column=c_idx, value=rec[col_name])
     _autosize_columns(ws_scen)
 
-    # Tab 4: Sources_Registry
+    # Tab 4: Policy_Triggers_Watchlist (if provided)
+    if not triggers_df.empty:
+        ws_trig = wb.create_sheet("Policy_Triggers_Watchlist")
+        for col_i, h in enumerate(triggers_df.columns, start=1):
+            ws_trig.cell(row=1, column=col_i, value=h)
+        _style_header_row(ws_trig, 1, len(triggers_df.columns))
+        for r_idx, (_, rec) in enumerate(triggers_df.iterrows(), start=2):
+            for c_idx, col_name in enumerate(triggers_df.columns, start=1):
+                ws_trig.cell(row=r_idx, column=c_idx, value=rec[col_name])
+        _autosize_columns(ws_trig)
+
+    # Tab 5: Sensitivity_Audit (if provided)
+    if not sens_df.empty:
+        ws_sens = wb.create_sheet("Sensitivity_Audit")
+        for col_i, h in enumerate(sens_df.columns, start=1):
+            ws_sens.cell(row=1, column=col_i, value=h)
+        _style_header_row(ws_sens, 1, len(sens_df.columns))
+        for r_idx, (_, rec) in enumerate(sens_df.iterrows(), start=2):
+            for c_idx, col_name in enumerate(sens_df.columns, start=1):
+                ws_sens.cell(row=r_idx, column=c_idx, value=rec[col_name])
+        _autosize_columns(ws_sens)
+
+    # Tab 6: Sources_Registry
     ws_reg = wb.create_sheet("Sources_Registry")
     if not registry_df.empty:
         for col_i, h in enumerate(registry_df.columns, start=1):
@@ -203,10 +237,22 @@ def main() -> None:
         "--scenarios", type=Path, default=Path("data/processed/scenario_deficits.csv")
     )
     parser.add_argument("--registry", type=Path, default=Path("data/sources_registry.csv"))
+    parser.add_argument(
+        "--triggers", type=Path, default=Path("data/processed/policy_triggers_watchlist.csv")
+    )
+    parser.add_argument(
+        "--sensitivity", type=Path, default=Path("data/processed/sensitivity_summary.csv")
+    )
     parser.add_argument("--output", type=Path, default=Path("models/execution_gap_model.xlsx"))
     args = parser.parse_args()
     out = export_live_excel(
-        args.assumptions, args.scores, args.scenarios, args.registry, args.output
+        args.assumptions,
+        args.scores,
+        args.scenarios,
+        args.registry,
+        args.output,
+        triggers_csv=args.triggers,
+        sensitivity_csv=args.sensitivity,
     )
     print(f"Exported live-formula Excel workbook to {out}")
 

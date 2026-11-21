@@ -179,3 +179,47 @@ def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
     )
     assert brief_pdf.exists()
     assert 5_000 < brief_pdf.stat().st_size < 1_000_000
+
+
+def test_production_7country_outputs_and_excel_integrity():
+    """Verify the real 7-country production outputs, triggers, sensitivity, and live Excel workbook."""
+    prod_dir = ROOT / "data" / "processed"
+    scores_path = prod_dir / "country_scores_2026_2032.csv"
+    scenarios_path = prod_dir / "scenario_deficits.csv"
+    triggers_path = prod_dir / "policy_triggers_watchlist.csv"
+    sens_path = prod_dir / "sensitivity_summary.csv"
+    xlsx_path = ROOT / "models" / "execution_gap_model.xlsx"
+
+    if not scores_path.exists():
+        pytest.skip("Production outputs not yet generated.")
+
+    errors = verify_model_outputs(
+        registry_path=ROOT / "data" / "sources_registry.csv",
+        processed_dir=prod_dir,
+        raw_dir=ROOT / "data" / "raw",
+        require_computed_outputs=True,
+    )
+    assert errors == []
+
+    scores = pd.read_csv(scores_path)
+    scenarios = pd.read_csv(scenarios_path)
+    triggers = pd.read_csv(triggers_path)
+    sens = pd.read_csv(sens_path)
+
+    assert len(scores) == 7
+    assert len(scenarios) == 21
+    assert len(triggers) == 21
+    assert (sens["spearman_rho_vs_base"] >= 0.85).all()
+
+    wb = openpyxl.load_workbook(xlsx_path, data_only=False)
+    for expected_sheet in [
+        "Assumptions",
+        "Execution_Lag_Score",
+        "Scenario_Deficits",
+        "Policy_Triggers_Watchlist",
+        "Sensitivity_Audit",
+        "Sources_Registry",
+    ]:
+        assert expected_sheet in wb.sheetnames
+    assert str(wb["Execution_Lag_Score"]["F2"].value).startswith("=ROUND(")
+    assert str(wb["Assumptions"]["B8"].value) == "=SUM(B4:B7)"

@@ -275,9 +275,13 @@ def run_model(
             else 0.0
         )
         ideal_months = 12.0 + 12.0 * (1.0 - overlap) + float(eng["base_construction_months"])
+        damping = float(ctrl.get("queuing_delay_damping", 0.50))
+        pub_weight = float(ctrl.get("public_budget_share_weight", 0.50))
         total_draws = perm_draws + hw_draws * (1.0 - overlap) + float(eng["base_construction_months"]) + lit_delay
         delay_draws = np.maximum(0.0, total_draws - ideal_months)
-        realizable_share_draws = np.clip((horizon_months - delay_draws) / horizon_months, 0.15, 1.0) * budget_draws
+        time_draws = ideal_months / (ideal_months + damping * delay_draws)
+        fiscal_draws = (1.0 - pub_weight) + pub_weight * budget_draws
+        realizable_share_draws = np.clip(time_draws * fiscal_draws, 0.15, 1.0)
         realizable_gw_draws = float(row["announced_new_gw"]) * realizable_share_draws
 
         score_rows.append(

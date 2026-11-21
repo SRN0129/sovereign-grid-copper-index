@@ -97,11 +97,20 @@ def compute_control_lag(
     ideal_months = 12.0 + 12.0 * (1.0 - overlap) + base_construction_months
     delay_beyond_base = max(0.0, total_delivery_months - ideal_months)
 
-    # Discrete transport dead-time realization fraction over the planning horizon
+    # Steady-state queuing throughput attenuation for an active multi-year pipeline:
+    # Projects already in flight continue energizing while added dead-time throttles
+    # delivery velocity according to T_ideal / (T_ideal + damping * delay_beyond_base).
+    # Private capital absorbs part of generation spend when public grid budgets lag.
     if horizon_months <= 0:
         raise ValueError("horizon_months must be positive.")
-    time_realization = max(0.15, min(1.0, (horizon_months - delay_beyond_base) / horizon_months))
-    physically_realizable_share = round(time_realization * effective_budget_ratio, 4)
+    damping = float(params.get("queuing_delay_damping", 0.50))
+    pub_weight = float(params.get("public_budget_share_weight", 0.50))
+
+    time_realization = ideal_months / (ideal_months + damping * delay_beyond_base)
+    fiscal_factor = (1.0 - pub_weight) + pub_weight * effective_budget_ratio
+    physically_realizable_share = round(
+        max(0.15, min(1.0, time_realization * fiscal_factor)), 4
+    )
 
     return ControlLagResult(
         tariff_freeze_probability=freeze_prob,

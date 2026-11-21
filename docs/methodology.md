@@ -30,7 +30,17 @@ Sovereign infrastructure responds to announcements after four sequential or part
 tau_total = tau_permit + tau_hardware * (1 - overlap_factor) + tau_construction + tau_litigation
 ```
 
-To incorporate political psychology and utility governance directly into capital execution, pre-election electricity tariff freeze risk is modeled with a logistic function of real household electricity squeeze (`electricity_cpi_yoy_pct - median_wage_growth_yoy_pct`), election proximity (months to next national election), and historical freeze count over the past 10 years. Higher freeze probability reduces effective budget execution, directly lowering the physically realizable share of announced grid targets.
+To incorporate political psychology and utility governance directly into capital execution, pre-election electricity tariff freeze risk is modeled with a logistic function of real household electricity squeeze (`electricity_cpi_yoy_pct - median_wage_growth_yoy_pct`), election proximity (months to next national election), and historical freeze count over the past 10 years. Higher freeze probability reduces effective budget execution.
+
+Because national grids operate as continuous multi-year queues with projects already in flight rather than cold-start single builds, realizable capacity over the 7-year horizon follows a steady-state queuing throughput transfer function coupled with a public-private fiscal execution factor:
+
+```text
+time_realization = T_ideal / (T_ideal + damping * delay_beyond_base)
+fiscal_factor    = (1 - public_weight) + public_weight * effective_budget_ratio
+realizable_share = clip(time_realization * fiscal_factor, 0.15, 1.00)
+```
+
+With `damping = 0.50` and `public_weight = 0.50` stored transparently in `models/assumptions.json`, countries with severe permitting and transformer delays continue energizing previously permitted projects at a reduced throughput rate rather than collapsing unrealistically to zero, while private generation investment partially offsets public grid budget shortfalls.
 
 ## 3. Composite Execution Lag Score (`models/calculate_index.py`)
 

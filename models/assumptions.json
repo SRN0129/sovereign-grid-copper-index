@@ -46,7 +46,9 @@
     "tariff_freeze_cpi_threshold_pct": 2.5,
     "tariff_freeze_capex_penalty_pct": 0.22,
     "court_injunction_expected_delay_months": 14.0,
-    "hardware_overlap_factor": 0.50
+    "hardware_overlap_factor": 0.50,
+    "queuing_delay_damping": 0.50,
+    "public_budget_share_weight": 0.50
   },
   "scenarios": {
     "baseline": {
