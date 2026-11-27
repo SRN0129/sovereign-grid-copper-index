@@ -1,4 +1,4 @@
-"""Automated verification suite for physics, control lag, provenance, Excel, charts, and PDF."""
+"""Automated verification suite for physics, control lag, provenance, Excel, charts, PDFs, outreach, and style."""
 
 from __future__ import annotations
 
@@ -105,12 +105,10 @@ def test_provenance_hashing_and_tamper_detection(tmp_path: Path):
     )
     assert verify_provenance(registry, proc_dir, raw_dir=raw_dir) == []
 
-    # Tampering with the raw file must trigger a SHA-256 verification error
     sample_pdf.write_bytes(b"%PDF-1.4\nAltered content\n")
     tamper_errors = verify_provenance(registry, proc_dir, raw_dir=raw_dir)
     assert any("SHA-256 mismatch" in err for err in tamper_errors)
 
-    # Referencing an unregistered source_id must fail verification
     pd.DataFrame([{"country": "Testland", "source_id": "UNREGISTERED_ID"}]).to_csv(
         proc_dir / "country_targets.csv", index=False
     )
@@ -128,7 +126,6 @@ def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
     assert len(scores_df) == 3
     assert len(scenarios_df) == 9
 
-    # Confirm deterministic Monte Carlo reproducibility
     scores_repeat, _ = run_model(
         processed_dir=FIXTURES_DIR / "processed",
         assumptions_path=ASSUMPTIONS_PATH,
@@ -136,7 +133,6 @@ def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
     )
     pd.testing.assert_frame_equal(scores_df.reset_index(drop=True), scores_repeat.reset_index(drop=True))
 
-    # Run integrity gate on computed outputs
     errors = verify_model_outputs(
         registry_path=FIXTURES_DIR / "sources_registry.csv",
         processed_dir=out_data,
@@ -144,7 +140,6 @@ def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
     )
     assert errors == []
 
-    # Export live-formula Excel workbook and confirm live formulas exist
     xlsx_path = tmp_path / "execution_gap_model.xlsx"
     export_live_excel(
         assumptions_path=ASSUMPTIONS_PATH,
@@ -152,14 +147,13 @@ def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
         scenarios_csv=out_data / "scenario_deficits.csv",
         registry_csv=FIXTURES_DIR / "sources_registry.csv",
         output_xlsx=xlsx_path,
+        global_copper_csv=out_data / "global_copper_balance_2026_2032.csv",
     )
     wb = openpyxl.load_workbook(xlsx_path, data_only=False)
     ws_scores = wb["Execution_Lag_Score"]
     assert str(ws_scores["F2"].value).startswith("=ROUND(")
-    assert str(ws_scores["K2"].value).startswith("=ROUND(")
     assert str(wb["Assumptions"]["B8"].value) == "=SUM(B4:B7)"
 
-    # Generate 300 DPI PNG + SVG charts
     charts_dir = tmp_path / "charts"
     chart_files = generate_all_charts(
         scores_csv=out_data / "country_scores_2026_2032.csv",
@@ -169,7 +163,6 @@ def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
     assert len(chart_files) == 6
     assert all(p.exists() and p.stat().st_size > 1000 for p in chart_files)
 
-    # Build 1-page Executive Macro Brief PDF and check file size (<1 MB)
     brief_pdf = tmp_path / "Executive_Macro_Brief_1Page.pdf"
     build_executive_brief(
         scores_csv=out_data / "country_scores_2026_2032.csv",
@@ -182,16 +175,17 @@ def test_full_end_to_end_pipeline_outputs(tmp_path: Path):
 
 
 def test_production_7country_outputs_and_excel_integrity():
-    """Verify the real 7-country production outputs, triggers, sensitivity, and live Excel workbook."""
+    """Verify the real 7-country production outputs, global copper balance, outreach, and 7-tab Excel."""
     prod_dir = ROOT / "data" / "processed"
     scores_path = prod_dir / "country_scores_2026_2032.csv"
     scenarios_path = prod_dir / "scenario_deficits.csv"
+    gcu_path = prod_dir / "global_copper_balance_2026_2032.csv"
     triggers_path = prod_dir / "policy_triggers_watchlist.csv"
     sens_path = prod_dir / "sensitivity_summary.csv"
     xlsx_path = ROOT / "models" / "execution_gap_model.xlsx"
-
-    if not scores_path.exists():
-        pytest.skip("Production outputs not yet generated.")
+    outreach_csv = ROOT / "outreach" / "outreach_tracker.csv"
+    outreach_md = ROOT / "outreach" / "outreach_messages.md"
+    audit_md = ROOT / "docs" / "verification_and_audit_log.md"
 
     errors = verify_model_outputs(
         registry_path=ROOT / "data" / "sources_registry.csv",
@@ -203,18 +197,26 @@ def test_production_7country_outputs_and_excel_integrity():
 
     scores = pd.read_csv(scores_path)
     scenarios = pd.read_csv(scenarios_path)
+    gcu = pd.read_csv(gcu_path)
     triggers = pd.read_csv(triggers_path)
     sens = pd.read_csv(sens_path)
+    outreach = pd.read_csv(outreach_csv)
 
     assert len(scores) == 7
     assert len(scenarios) == 21
+    assert len(gcu) == 7
+    assert float(gcu["global_primary_copper_balance_kt"].sum()) < -5000.0
     assert len(triggers) == 21
-    assert (sens["spearman_rho_vs_base"] >= 0.85).all()
+    assert (sens["spearman_rho_vs_base"] >= 0.90).all()
+    assert len(outreach) >= 18
+    assert outreach_md.exists() and outreach_md.stat().st_size > 2_000
+    assert audit_md.exists() and audit_md.stat().st_size > 2_000
 
     wb = openpyxl.load_workbook(xlsx_path, data_only=False)
     for expected_sheet in [
         "Assumptions",
         "Execution_Lag_Score",
+        "Global_Copper_Balance",
         "Scenario_Deficits",
         "Policy_Triggers_Watchlist",
         "Sensitivity_Audit",
@@ -225,34 +227,52 @@ def test_production_7country_outputs_and_excel_integrity():
     assert str(wb["Assumptions"]["B8"].value) == "=SUM(B4:B7)"
 
 
-def test_step6_publications_and_streamlit_dashboard():
-    """Verify 1-page Executive Brief, 18-page Monograph PDF, 12 charts, and live Streamlit rendering."""
+def test_step6_and_step7_publications_and_streamlit_dashboard():
+    """Verify 2-page Executive Summary, 1-page Brief, 19-page Full Report, Monthly Tracker, and Simulator."""
     import pdfplumber
     from streamlit.testing.v1 import AppTest
 
     charts_dir = ROOT / "outputs" / "charts"
-    brief_pdf = ROOT / "outputs" / "reports" / "Executive_Macro_Brief_1Page.pdf"
+    sum_2p_pdf = ROOT / "outputs" / "reports" / "Executive_Summary_2Page.pdf"
+    brief_1p_pdf = ROOT / "outputs" / "reports" / "Executive_Macro_Brief_1Page.pdf"
     mono_pdf = ROOT / "outputs" / "reports" / "Sovereign_Grid_Copper_Execution_Gap_2026.pdf"
     mono_md = ROOT / "outputs" / "reports" / "Sovereign_Grid_Copper_Execution_Gap_2026.md"
-
-    if not brief_pdf.exists():
-        pytest.skip("Step 6 reports not yet generated.")
+    monthly_md = ROOT / "outputs" / "reports" / "Monthly_Trigger_and_Accuracy_Tracker.md"
 
     pngs = list(charts_dir.glob("*.png"))
     svgs = list(charts_dir.glob("*.svg"))
     assert len(pngs) == 6
     assert len(svgs) == 6
 
-    with pdfplumber.open(brief_pdf) as pdf:
+    with pdfplumber.open(sum_2p_pdf) as pdf:
+        assert len(pdf.pages) == 2
+    assert sum_2p_pdf.stat().st_size < 1_000_000
+
+    with pdfplumber.open(brief_1p_pdf) as pdf:
         assert len(pdf.pages) == 1
-    assert brief_pdf.stat().st_size < 1_000_000
+    assert brief_1p_pdf.stat().st_size < 1_000_000
 
     with pdfplumber.open(mono_pdf) as pdf:
-        assert 15 <= len(pdf.pages) <= 22
+        assert 16 <= len(pdf.pages) <= 22
     assert mono_md.exists() and mono_md.stat().st_size > 15_000
+    assert monthly_md.exists() and monthly_md.stat().st_size > 2_000
 
-    # Render Streamlit dashboard headlessly and assert zero runtime exceptions
     at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=20)
     at.run()
     assert not at.exception
     assert len(at.metric) >= 4
+
+
+def test_zero_em_dashes_in_markdown_and_csv_deliverables():
+    """Ensure strict adherence to the global ban on Unicode em dashes across all text deliverables."""
+    paths_to_check = [
+        ROOT / "README.md",
+        *list((ROOT / "docs").glob("*.md")),
+        *list((ROOT / "outreach").glob("*.md")),
+        *list((ROOT / "outreach").glob("*.csv")),
+        *list((ROOT / "outputs" / "reports").glob("*.md")),
+        *list((ROOT / "data" / "processed").glob("*.csv")),
+    ]
+    for p in paths_to_check:
+        text = p.read_text(encoding="utf-8")
+        assert "\u2014" not in text, f"Found banned em dash in {p}"

@@ -1,6 +1,6 @@
 regime,weights_p_g_f_s,spearman_rho_vs_base,p_value,most_constrained_country,most_constrained_score,least_constrained_country,least_constrained_score,mean_7country_score
-base_balanced,0.30/0.30/0.20/0.20,1.0,0.0,Democratic Republic of the Congo,88.06,China,11.54,57.53
-equal_weights,0.25/0.25/0.25/0.25,1.0,0.0,Democratic Republic of the Congo,88.25,China,10.8,57.69
-physical_heavy,0.50/0.20/0.15/0.15,1.0,0.0,Democratic Republic of the Congo,86.62,China,9.96,57.11
-governance_heavy,0.15/0.50/0.20/0.15,0.8929,0.0068,Democratic Republic of the Congo,89.97,China,14.78,58.05
-fiscal_social_heavy,0.15/0.15/0.35/0.35,0.9643,0.0005,Democratic Republic of the Congo,88.62,China,9.32,57.99
+base_balanced,0.30/0.30/0.20/0.20,1.0,0.0,Democratic Republic of the Congo,83.53,China,6.94,54.27
+equal_weights,0.25/0.25/0.25/0.25,0.9643,0.0005,Democratic Republic of the Congo,83.23,China,7.0,53.76
+physical_heavy,0.50/0.20/0.15/0.15,0.9643,0.0005,Democratic Republic of the Congo,84.41,China,6.56,55.84
+governance_heavy,0.15/0.50/0.20/0.15,1.0,0.0,Democratic Republic of the Congo,83.91,China,7.47,53.45
+fiscal_social_heavy,0.15/0.15/0.35/0.35,0.9286,0.0025,Democratic Republic of the Congo,82.63,China,7.1,52.72

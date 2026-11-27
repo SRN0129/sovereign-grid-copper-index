@@ -22,12 +22,12 @@ def verify_model_outputs(
 
     scores_path = processed_dir / "country_scores_2026_2032.csv"
     scenarios_path = processed_dir / "scenario_deficits.csv"
+    global_cu_path = processed_dir / "global_copper_balance_2026_2032.csv"
 
     if require_computed_outputs:
-        if not scores_path.exists():
-            errors.append(f"Missing computed scores table: {scores_path}")
-        if not scenarios_path.exists():
-            errors.append(f"Missing computed scenario table: {scenarios_path}")
+        for req_path in (scores_path, scenarios_path, global_cu_path):
+            if not req_path.exists():
+                errors.append(f"Missing computed output table: {req_path}")
 
     if scores_path.exists():
         scores = pd.read_csv(scores_path)
@@ -43,6 +43,24 @@ def verify_model_outputs(
             and (scores["realizable_gw_p50"] <= scores["realizable_gw_p90"] + 1e-6).all()
         ):
             errors.append("Monte Carlo percentiles violate monotonic order (P10 <= P50 <= P90).")
+
+    if scenarios_path.exists():
+        scen = pd.read_csv(scenarios_path)
+        if scen.isna().any().any():
+            errors.append("scenario_deficits.csv contains NaN values.")
+        piv = scen.pivot(index="country", columns="scenario_key", values="realizable_gw")
+        if {"baseline", "tight_policy"}.issubset(piv.columns) and (
+            piv["tight_policy"] > piv["baseline"] + 1e-6
+        ).any():
+            errors.append(
+                "Scenario monotonicity violated: tight_policy delivered more GW than baseline."
+            )
+        if {"baseline", "social_fiscal_backlash"}.issubset(piv.columns) and (
+            piv["social_fiscal_backlash"] > piv["baseline"] + 1e-6
+        ).any():
+            errors.append(
+                "Scenario monotonicity violated: social_fiscal_backlash delivered more GW than baseline."
+            )
 
     return errors
 
@@ -66,7 +84,7 @@ def main() -> None:
         for err in errors:
             print(f" - {err}")
         sys.exit(1)
-    print("VERIFICATION PASSED: All provenance and mathematical bounds checks succeeded.")
+    print("VERIFICATION PASSED: All provenance, scenario monotonicity, and bounds checks succeeded.")
 
 
 if __name__ == "__main__":

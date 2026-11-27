@@ -1,9 +1,4 @@
-"""Export a live-formula institutional Excel workbook for CIO and analyst audit.
-
-Macro portfolio managers frequently audit models directly inside Excel. This script
-generates models/execution_gap_model.xlsx with live Excel formulas referencing the
-Assumptions sheet so weights and scenarios update automatically inside Excel.
-"""
+"""Export a live-formula Excel workbook so analysts can inspect every calculation."""
 
 from __future__ import annotations
 
@@ -43,6 +38,17 @@ def _autosize_columns(ws) -> None:
         ws.column_dimensions[col_letter].width = min(max(max_len + 3, 12), 42)
 
 
+def _write_df_sheet(wb: openpyxl.Workbook, title: str, df: pd.DataFrame) -> None:
+    ws = wb.create_sheet(title)
+    for col_i, h in enumerate(df.columns, start=1):
+        ws.cell(row=1, column=col_i, value=h)
+    _style_header_row(ws, 1, len(df.columns))
+    for r_idx, (_, rec) in enumerate(df.iterrows(), start=2):
+        for c_idx, col_name in enumerate(df.columns, start=1):
+            ws.cell(row=r_idx, column=c_idx, value=rec[col_name])
+    _autosize_columns(ws)
+
+
 def export_live_excel(
     assumptions_path: Path,
     scores_csv: Path,
@@ -51,6 +57,7 @@ def export_live_excel(
     output_xlsx: Path,
     triggers_csv: Path | None = None,
     sensitivity_csv: Path | None = None,
+    global_copper_csv: Path | None = None,
 ) -> Path:
     """Create a multi-tab Excel workbook with live formulas for Execution Lag Scores."""
     with assumptions_path.open("r", encoding="utf-8") as handle:
@@ -69,6 +76,11 @@ def export_live_excel(
         if sensitivity_csv is not None and sensitivity_csv.exists()
         else pd.DataFrame()
     )
+    global_cu_df = (
+        pd.read_csv(global_copper_csv)
+        if global_copper_csv is not None and global_copper_csv.exists()
+        else pd.DataFrame()
+    )
 
     wb = openpyxl.Workbook()
 
@@ -80,27 +92,21 @@ def export_live_excel(
 
     ws_assump["A3"] = "Parameter"
     ws_assump["B3"] = "Value"
-    ws_assump["C3"] = "Notes"
+    ws_assump["C3"] = "Plain Explanation"
     _style_header_row(ws_assump, 3, 3)
 
     weights = assumptions["index_weights"]
+    eng = assumptions["engineering_defaults"]
     rows_assump = [
-        ("Weight_P_phys", float(weights["P_phys"]), "Physical hardware and copper lead-time weight"),
-        ("Weight_G_reg", float(weights["G_reg"]), "Governance and permitting lag weight"),
-        ("Weight_F_budget", float(weights["F_budget"]), "Fiscal and budget execution gap weight"),
-        ("Weight_S_social", float(weights["S_social"]), "Social opposition and tariff risk weight"),
+        ("Weight_P_phys", float(weights["P_phys"]), "Weight on physical grid and hardware limits"),
+        ("Weight_G_reg", float(weights["G_reg"]), "Weight on permitting and legal delays"),
+        ("Weight_F_budget", float(weights["F_budget"]), "Weight on government budget and utility finances"),
+        ("Weight_S_social", float(weights["S_social"]), "Weight on local protests and power-bill politics"),
         ("Weight_Sum_Check", "=SUM(B4:B7)", "Must equal 1.00"),
-        ("Horizon_Years", len(assumptions["horizon_years"]), "Analysis window length in years"),
-        (
-            "Scrap_Recovery_Rate",
-            float(assumptions["engineering_defaults"]["secondary_scrap_recovery_rate"]),
-            "Share of copper met via secondary scrap",
-        ),
-        (
-            "MC_Trials",
-            int(assumptions["monte_carlo"]["n_trials"]),
-            "Monte Carlo simulation count",
-        ),
+        ("Horizon_Years", len(assumptions["horizon_years"]), "7-year window (2026 to 2032)"),
+        ("Scrap_Recovery_Rate", float(eng["secondary_scrap_recovery_rate"]), "Share of copper supplied by recycled scrap"),
+        ("Grid_Share_Of_Copper", float(eng.get("grid_share_of_total_copper_supply", 0.28)), "Share of mined copper historically available to power grids (~28%)"),
+        ("MC_Trials", int(assumptions["monte_carlo"]["n_trials"]), "Number of random test runs"),
     ]
     for idx, (param, val, note) in enumerate(rows_assump, start=4):
         ws_assump.cell(row=idx, column=1, value=param)
@@ -119,20 +125,25 @@ def export_live_excel(
         "Execution_Lag_Score (Live Formula)",
         "Expected_Delay_Months",
         "Tariff_Freeze_Prob",
-        "Announced_New_GW",
-        "Realizable_GW_Base",
+        "Promised_New_GW",
+        "Deliverable_GW_Base",
         "Unmet_GW_Gap (Live Formula)",
-        "Realizable_GW_P10",
-        "Realizable_GW_P50",
-        "Realizable_GW_P90",
-        "Primary_Copper_Required_kt",
-        "Domestic_Copper_Supply_kt",
-        "Net_Copper_Balance_kt (Live Formula)",
+        "Deliverable_GW_P10",
+        "Deliverable_GW_P50",
+        "Deliverable_GW_P90",
+        "Grid_Primary_Copper_Needed_kt",
+        "Domestic_Grid_Share_Copper_kt",
+        "Domestic_Grid_Copper_Balance_kt (Live Formula)",
     ]
     for col_i, h in enumerate(headers_scores, start=1):
         ws_scores.cell(row=1, column=col_i, value=h)
     _style_header_row(ws_scores, 1, len(headers_scores))
 
+    cu_sup_col = (
+        "grid_allocated_copper_supply_kt"
+        if "grid_allocated_copper_supply_kt" in scores_df.columns
+        else "domestic_copper_supply_horizon_kt"
+    )
     for r_idx, (_, rec) in enumerate(scores_df.iterrows(), start=2):
         ws_scores.cell(row=r_idx, column=1, value=rec["country"])
         ws_scores.cell(row=r_idx, column=2, value=float(rec["P_phys"]))
@@ -156,14 +167,13 @@ def export_live_excel(
         ws_scores.cell(row=r_idx, column=13, value=float(rec["realizable_gw_p50"]))
         ws_scores.cell(row=r_idx, column=14, value=float(rec["realizable_gw_p90"]))
         ws_scores.cell(row=r_idx, column=15, value=float(rec["net_primary_copper_required_kt"]))
-        ws_scores.cell(row=r_idx, column=16, value=float(rec["domestic_copper_supply_horizon_kt"]))
+        ws_scores.cell(row=r_idx, column=16, value=float(rec[cu_sup_col]))
         ws_scores.cell(row=r_idx, column=17, value=f"=ROUND(P{r_idx}-O{r_idx}, 2)")
 
-    # Total / average summary row with live formulas
     last_data_row = len(scores_df) + 1
     if last_data_row >= 2:
         tot_row = last_data_row + 1
-        ws_scores.cell(row=tot_row, column=1, value="PORTFOLIO / SAMPLE TOTAL OR AVG")
+        ws_scores.cell(row=tot_row, column=1, value="7-COUNTRY TOTAL OR AVERAGE")
         ws_scores.cell(row=tot_row, column=6, value=f"=ROUND(AVERAGE(F2:F{last_data_row}), 2)")
         ws_scores.cell(row=tot_row, column=9, value=f"=ROUND(SUM(I2:I{last_data_row}), 2)")
         ws_scores.cell(row=tot_row, column=10, value=f"=ROUND(SUM(J2:J{last_data_row}), 2)")
@@ -177,39 +187,14 @@ def export_live_excel(
             c.font = Font(bold=True)
     _autosize_columns(ws_scores)
 
-    # Tab 3: Scenario_Deficits
-    ws_scen = wb.create_sheet("Scenario_Deficits")
-    for col_i, h in enumerate(scenarios_df.columns, start=1):
-        ws_scen.cell(row=1, column=col_i, value=h)
-    _style_header_row(ws_scen, 1, len(scenarios_df.columns))
-    for r_idx, (_, rec) in enumerate(scenarios_df.iterrows(), start=2):
-        for c_idx, col_name in enumerate(scenarios_df.columns, start=1):
-            ws_scen.cell(row=r_idx, column=c_idx, value=rec[col_name])
-    _autosize_columns(ws_scen)
-
-    # Tab 4: Policy_Triggers_Watchlist (if provided)
+    _write_df_sheet(wb, "Scenario_Deficits", scenarios_df)
+    if not global_cu_df.empty:
+        _write_df_sheet(wb, "Global_Copper_Balance", global_cu_df)
     if not triggers_df.empty:
-        ws_trig = wb.create_sheet("Policy_Triggers_Watchlist")
-        for col_i, h in enumerate(triggers_df.columns, start=1):
-            ws_trig.cell(row=1, column=col_i, value=h)
-        _style_header_row(ws_trig, 1, len(triggers_df.columns))
-        for r_idx, (_, rec) in enumerate(triggers_df.iterrows(), start=2):
-            for c_idx, col_name in enumerate(triggers_df.columns, start=1):
-                ws_trig.cell(row=r_idx, column=c_idx, value=rec[col_name])
-        _autosize_columns(ws_trig)
-
-    # Tab 5: Sensitivity_Audit (if provided)
+        _write_df_sheet(wb, "Policy_Triggers_Watchlist", triggers_df)
     if not sens_df.empty:
-        ws_sens = wb.create_sheet("Sensitivity_Audit")
-        for col_i, h in enumerate(sens_df.columns, start=1):
-            ws_sens.cell(row=1, column=col_i, value=h)
-        _style_header_row(ws_sens, 1, len(sens_df.columns))
-        for r_idx, (_, rec) in enumerate(sens_df.iterrows(), start=2):
-            for c_idx, col_name in enumerate(sens_df.columns, start=1):
-                ws_sens.cell(row=r_idx, column=c_idx, value=rec[col_name])
-        _autosize_columns(ws_sens)
+        _write_df_sheet(wb, "Sensitivity_Audit", sens_df)
 
-    # Tab 6: Sources_Registry
     ws_reg = wb.create_sheet("Sources_Registry")
     if not registry_df.empty:
         for col_i, h in enumerate(registry_df.columns, start=1):
@@ -219,7 +204,7 @@ def export_live_excel(
             for c_idx, col_name in enumerate(registry_df.columns, start=1):
                 ws_reg.cell(row=r_idx, column=c_idx, value=str(rec[col_name]))
     else:
-        ws_reg["A1"] = "No sources logged yet. Populate data/sources_registry.csv."
+        ws_reg["A1"] = "No sources logged yet."
     _autosize_columns(ws_reg)
 
     output_xlsx.parent.mkdir(parents=True, exist_ok=True)
@@ -243,6 +228,11 @@ def main() -> None:
     parser.add_argument(
         "--sensitivity", type=Path, default=Path("data/processed/sensitivity_summary.csv")
     )
+    parser.add_argument(
+        "--global-copper",
+        type=Path,
+        default=Path("data/processed/global_copper_balance_2026_2032.csv"),
+    )
     parser.add_argument("--output", type=Path, default=Path("models/execution_gap_model.xlsx"))
     args = parser.parse_args()
     out = export_live_excel(
@@ -253,6 +243,7 @@ def main() -> None:
         args.output,
         triggers_csv=args.triggers,
         sensitivity_csv=args.sensitivity,
+        global_copper_csv=args.global_copper,
     )
     print(f"Exported live-formula Excel workbook to {out}")
 

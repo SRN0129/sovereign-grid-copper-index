@@ -1,35 +1,32 @@
-# Scope Definition: Sovereign Grid and Copper Execution Gap Index (7-Country Global System)
+# Scope Definition: Seven-Country Power Grid and Copper Audit (2026 to 2032)
 
-## Core Research Question
+## Core Question
 
-Across seven decisive economies over 2026 to 2032, what is the measurable gap between government-announced electricity grid expansion targets and the capacity physically allowed by power hardware lead times, refined copper supply, statutory permitting delays, fiscal disbursement rates, domestic politics, and social opposition?
+Between 2026 and 2032, how much of the new electricity generation and high-voltage grid capacity promised by seven major governments can actually be built on time once we account for transformer factory limits, mined copper supply, permitting laws, utility budgets, election-year power subsidies, and local community protests?
 
-## Researcher Perspective and Dual Analytical Scope
+## Author Perspective
 
-This research integrates two capabilities rarely combined in global macroeconomic analysis:
-1. **Applied Physical Science and Electronics:** Evaluating power grids, transformer capacity (MVA), resistive losses, and copper mass conservation from engineering first principles rather than financial projections.
-2. **Political Consulting, Governance, and Geopolitics:** Grounded in frontline policy and political consulting experience in India, this study treats every country as a dual system. International geopolitical positioning (mineral supply chains, trade blocs, export controls, superpower competition) operates directly alongside internal domestic politics, bureaucratic state capacity, social fault lines, and voter behavior.
+This project combines two practical backgrounds that rarely sit together in macroeconomic research:
 
-## Locked Version 1 Boundaries (7 Sovereign Cases)
+1. **Applied Physical Science and Electronics:** Checking high-voltage power lines, resistive energy losses, transformer MVA ratings, electrical steel limits, and copper mass directly from basic physics rather than assuming money automatically creates equipment.
+2. **Policy and Governance Consulting:** Drawing on day-to-day policy and political consulting experience in India while analyzing comparative politics across all seven countries. Every country is evaluated at two levels at once: its international trade and geopolitical position, and its internal government structure, utility finances, voter power-bill sensitivity, and community land/water disputes.
 
-* **Time Horizon:** 2026 to 2032 (7 calendar years, 84 months).
-* **Physical Scope:**
-  1. High-voltage power grid capacity (firm generation additions, high-voltage transmission circuit kilometers, and large power transformer MVA requirements).
-  2. Refined copper mass balance (demand implied by grid targets minus secondary scrap recovery, compared against domestic mine and smelter supply schedules).
+## Locked Seven-Country System (2026 to 2032)
 
-### Why These Exact 7 Countries Form One Complete Global Macro System
+* **Time Window:** 2026 through 2032 (7 years, 84 months).
+* **Physical Coverage:** High-voltage grid additions (gigawatts of generation, kilometers of high-voltage transmission, and MVA of power transformers) plus primary mined copper mass balances (country-level grid copper balances and world mined supply vs. total demand).
 
-| Role in Global System | Countries | Strategic Macro Function |
+| Functional Group | Countries | Role in the Global Power and Copper System |
 | :--- | :--- | :--- |
-| **Top 3 Mined Copper Suppliers (>50% of Global Output)** | **Chile, Democratic Republic of the Congo (DRC), Peru** | Control primary mined copper supply. Constrained by ore-grade decline, water scarcity, electrical power deficits, Andean and local community opposition, and resource nationalism. |
-| **Global Refining and Equipment Manufacturing Core** | **China** | Controls dominant global copper smelting/refining and high-voltage equipment manufacturing capacity. Operates through state-directed Five-Year Plan capex and strategic export controls. |
-| **Primary Emerging-Market Growth Pole (Home Policy Ground)** | **India** | Fastest-growing major national power grid. Tests federal-state electricity governance, bankrupt state distribution utilities (DISCOMs), electoral free-power subsidies, and rapid transmission land acquisition. |
-| **Primary AI Power Demand and Reserve-Currency Pole** | **United States** | Epicenter of AI data-center electricity load growth, acute large power transformer import dependence, and federal-versus-state permitting fragmentation. |
-| **European Industrial Transition and Fiscal-Politics Pole** | **Germany** | Europe's industrial anchor. Tests voter and manufacturer backlash to high electricity prices, constitutional debt-brake fiscal compromises, and North-South transmission resistance. |
+| **Top Three Copper Miners (>50% of World Mine Output)** | **Chile, Democratic Republic of the Congo (DRC), Peru** | Supply most of the world's traded copper ore and cathodes while facing aging ore grades, desert water limits, local road blockades, power shortages, and export rules. |
+| **Dominant Refining and Transformer Manufacturer** | **China** | Produces over 60% of large power transformers and 48% of refined copper while building 2,000 GW of domestic capacity under centralized state grid budgets, creating severe copper import needs. |
+| **Fastest-Growing Large Emerging Grid** | **India** | Tests shared federal-state constitutional power rules, cash-losing state distribution utilities (DISCOMs), election-year free-electricity promises, and imported Chinese transformer steel. |
+| **Largest AI Data-Center Demand Builder** | **United States** | Tests rapid data-center load growth against 80% large-transformer import dependence, 50-state regulatory vetoes, 5-year interconnection queues, and voter pushback on utility bills. |
+| **Largest European Industrial Grid Builder** | **Germany** | Tests post-Russian-gas industrial electrification against 80-month historical permit queues, expensive underground HVDC cable laws, and federal coalition budget compromises. |
 
-## Non-Negotiable Data Discipline Rules
+## Data Integrity Rules
 
-1. No figure may enter `data/processed/` without a registered `source_id` in `data/sources_registry.csv`.
-2. Every raw primary document or verified agency record stored in `data/raw/` is hashed (`SHA-256`) using `scripts/register_source.py`.
-3. No synthetic or placeholder numbers are stored in `data/processed/`. Automated smoke-test fixtures exist strictly under `tests/fixtures/`.
-4. Every country assessment pairs quantitative lag scores with explicit domestic political, societal, and behavioral mechanisms, plus three publicly observable 12-month falsification triggers.
+1. Every number in `data/processed/` traces to an official source registered in `data/sources_registry.csv`.
+2. Every raw source file in `data/raw/` (27 records) is verified by a `SHA-256` hash checked automatically by `models/verify_outputs.py`.
+3. Synthetic test fixtures exist strictly inside `tests/fixtures/` for unit testing and never mix with production data.
+4. Every country score is paired with three concrete, publicly verifiable 12-month events in `data/processed/policy_triggers_watchlist.csv`.

@@ -1,11 +1,7 @@
-"""Interactive Streamlit scenario simulator for the Sovereign Grid and Copper Index.
+"""Interactive Streamlit simulator for the Sovereign Grid and Copper Execution Gap Index.
 
-Provides macro portfolio managers and research analysts with:
-1. Five live stress-test sliders updating 7-country scores, Ex-China shortfalls, and copper balances
-2. Interactive 56-year historical copper supply-response benchmark (1970 to 2026)
-3. Seven-country geopolitics, internal politics, and behavioral dossiers
-4. Filterable 21-event 12-month falsification watchlist and SHA-256 provenance ledger
-5. Direct 1-click CSV and 6-tab live-formula Excel workbook downloads
+Uses the exact same scoring and physical functions as models/calculate_index.py so
+interactive results and CLI/Excel results never diverge.
 """
 
 from __future__ import annotations
@@ -23,7 +19,12 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
-from models.calculate_index import _aggregate_country_inputs, load_assumptions, normalize_bounded
+from models.calculate_index import (
+    _aggregate_country_inputs,
+    _sync_engineering_from_csv,
+    compute_country_subscores,
+    load_assumptions,
+)
 from models.control_lag import compute_control_lag
 from models.physics import compute_physical_requirements
 
@@ -50,39 +51,41 @@ def _resolve_data_dir() -> tuple[Path, bool]:
 def main() -> None:
     st.title("Sovereign Grid and Copper Execution Gap Index (2026 to 2032)")
     st.caption(
-        "Applied Physical Science, Electronics Engineering, Sovereign Policy Governance, and Political Behavior Model "
+        "Plain-Language Physical, Hardware, Legal, Budget, and Political Constraint Simulator "
         "(India, United States, China, Germany, Chile, Peru, Democratic Republic of the Congo)"
     )
 
     data_dir, using_demo = _resolve_data_dir()
     if using_demo:
-        st.warning(
-            "Production tables in data/processed/ are currently empty. "
-            "Displaying synthetic verification fixtures strictly to test interface controls."
-        )
+        st.warning("Using synthetic test fixtures because data/processed/ is empty.")
 
     assumptions = load_assumptions(ASSUMPTIONS_PATH)
+    eng = _sync_engineering_from_csv(data_dir, assumptions["engineering_defaults"])
     inputs = _aggregate_country_inputs(data_dir, reference_year=int(assumptions["horizon_years"][0]))
 
-    st.sidebar.header("Scenario Stress-Test Sliders")
-    demand_mult = st.sidebar.slider("AI and Electrification Demand Multiplier", 0.70, 1.50, 1.00, 0.05)
-    hw_mult = st.sidebar.slider("Transformer Lead-Time Multiplier", 0.70, 1.80, 1.00, 0.05)
-    permit_mult = st.sidebar.slider("Regulatory Permitting Lag Multiplier", 0.70, 1.80, 1.00, 0.05)
-    budget_mult = st.sidebar.slider("Budget Disbursement Multiplier", 0.50, 1.20, 1.00, 0.05)
-    export_haircut = st.sidebar.slider("Export Control Copper Supply Haircut (%)", 0, 35, 0, 1) / 100.0
+    st.sidebar.header("Stress-Test Sliders")
+    demand_mult = st.sidebar.slider("Electricity Demand Multiplier", 0.70, 1.50, 1.00, 0.05)
+    hw_mult = st.sidebar.slider("Transformer Delivery Time Multiplier", 0.70, 1.80, 1.00, 0.05)
+    permit_mult = st.sidebar.slider("Permitting Time Multiplier", 0.70, 1.80, 1.00, 0.05)
+    budget_mult = st.sidebar.slider("Government Budget Spending Multiplier", 0.50, 1.20, 1.00, 0.05)
+    export_haircut = st.sidebar.slider("Copper Export Restriction Cut (%)", 0, 35, 0, 1) / 100.0
 
     weights = assumptions["index_weights"]
     bounds = assumptions["normalization_bounds"]
-    eng = assumptions["engineering_defaults"]
     ctrl = assumptions["control_lag_parameters"]
     horizon_years = len(assumptions["horizon_years"])
     horizon_months = horizon_years * 12.0
+    grid_cu_share = float(eng.get("grid_share_of_total_copper_supply", 0.28))
+    slip_rate = float(eng.get("mine_slippage_annual_haircut_per_yr", 0.03))
 
     rows = []
     for _, row in inputs.iterrows():
-        target_gw = float(row["announced_new_gw"]) * demand_mult
-        adj_lpt_lead = float(row["transformer_lead_time_months"]) * hw_mult
-        adj_permit = float(row["median_permitting_months"]) * permit_mult
+        base_gw = float(row["announced_new_gw"])
+        target_gw = base_gw * demand_mult
+        trade_shock = 1.0 + export_haircut * (float(row["hardware_import_exposure_pct"]) / 100.0)
+        adj_lpt_lead = float(row["transformer_lead_time_months"]) * hw_mult * trade_shock
+        adj_permit_med = float(row["median_permitting_months"]) * permit_mult
+        adj_permit_p90 = float(row["p90_permitting_months"]) * permit_mult
         adj_budget = min(1.0, float(row["raw_budget_execution_ratio"]) * budget_mult)
 
         phys = compute_physical_requirements(
@@ -95,7 +98,7 @@ def main() -> None:
             engineering_defaults=eng,
         )
         lag = compute_control_lag(
-            median_permitting_months=adj_permit,
+            median_permitting_months=adj_permit_med,
             transformer_lead_time_months=adj_lpt_lead,
             base_construction_months=float(eng["base_construction_months"]),
             court_injunction_active=bool(row["court_injunction_flag"]),
@@ -108,98 +111,124 @@ def main() -> None:
             params=ctrl,
         )
 
-        p_phys = round(
-            0.45 * normalize_bounded(adj_lpt_lead, *bounds["transformer_lead_time_months"])
-            + 0.30 * normalize_bounded(100.0 - float(row["historical_completion_rate_pct"]), *bounds["queue_non_completion_pct"])
-            + 0.25 * normalize_bounded(phys.lpt_capacity_deficit_ratio, *bounds["lpt_capacity_deficit_ratio"]),
+        is_mineral_curb = bool(
+            int(row["export_control_flag"]) == 1 and int(row["is_net_hardware_exporter"]) == 0
+        )
+        real_cpi_squeeze = float(row["electricity_cpi_yoy_pct"]) - float(row["median_wage_growth_yoy_pct"])
+
+        p_phys, g_reg, f_budget, s_social, score = compute_country_subscores(
+            transformer_lead_months=adj_lpt_lead,
+            completion_rate_pct=float(row["historical_completion_rate_pct"]),
+            lpt_deficit_ratio=phys.lpt_capacity_deficit_ratio,
+            hardware_import_exposure_pct=float(row["hardware_import_exposure_pct"]),
+            median_permit_months=adj_permit_med,
+            p90_permit_months=adj_permit_p90,
+            is_mineral_export_curb_risk=is_mineral_curb,
+            effective_budget_ratio=lag.effective_budget_execution_ratio,
+            utility_net_margin_pct=float(row["state_utility_net_margin_pct"]),
+            annual_social_incidents=float(row["annual_social_incidents"]),
+            stalled_asset_units=float(row["stalled_gw_or_kt"]),
+            real_cpi_squeeze_pct=real_cpi_squeeze,
+            tariff_freeze_prob=lag.tariff_freeze_probability,
+            bounds=bounds,
+            weights=weights,
+        )
+
+        deliverable_gw = round(min(target_gw, base_gw * lag.physically_realizable_share), 2)
+        slip_factor = max(0.65, 1.0 - slip_rate * float(row["historical_mine_slippage_years"]))
+        grid_cu_supply = round(
+            float(row["annual_copper_output_kt"])
+            * horizon_years
+            * slip_factor
+            * grid_cu_share
+            * (1.0 - export_haircut),
             2,
         )
-        g_reg = round(
-            min(100.0, normalize_bounded(adj_permit, *bounds["median_permitting_months"]) + (12.0 if int(row["export_control_flag"]) == 1 else 0.0)),
-            2,
-        )
-        f_budget = normalize_bounded((1.0 - lag.effective_budget_execution_ratio) * 100.0, *bounds["budget_execution_shortfall_pct"])
-        s_social = round(
-            0.50 * normalize_bounded(float(row["annual_social_incidents"]), *bounds["social_disruption_incidents_yr"])
-            + 0.30 * normalize_bounded(float(row["electricity_cpi_yoy_pct"]) - float(row["median_wage_growth_yoy_pct"]), *bounds["electricity_cpi_minus_wage_pct"])
-            + 0.20 * (lag.tariff_freeze_probability * 100.0),
-            2,
-        )
-        score = round(
-            float(weights["P_phys"]) * p_phys
-            + float(weights["G_reg"]) * g_reg
-            + float(weights["F_budget"]) * f_budget
-            + float(weights["S_social"]) * s_social,
-            2,
-        )
-        realizable_gw = round(target_gw * lag.physically_realizable_share, 2)
-        dom_cu = round(float(row["annual_copper_output_kt"]) * horizon_years * (1.0 - export_haircut), 2)
 
         rows.append(
             {
                 "Country": row["country"],
-                "Execution Lag Score": score,
-                "P_phys": p_phys,
-                "G_reg": g_reg,
-                "F_budget": f_budget,
-                "S_social": s_social,
-                "Expected Delay (mo)": lag.expected_delay_beyond_base_months,
-                "Tariff Freeze Prob (%)": round(lag.tariff_freeze_probability * 100.0, 1),
-                "Target GW": round(target_gw, 2),
-                "Realizable GW": realizable_gw,
-                "Realization (%)": round((realizable_gw / target_gw) * 100.0, 1) if target_gw > 0 else 0.0,
-                "Unmet GW Gap": round(target_gw - realizable_gw, 2),
-                "Primary Copper Req (kt)": phys.net_primary_copper_required_kt,
-                "Adjusted Mined Supply (kt)": dom_cu,
+                "Constraint Score (0-100)": score,
+                "Physical & Hardware": p_phys,
+                "Permitting & Law": g_reg,
+                "Budget & Utilities": f_budget,
+                "Politics & Protests": s_social,
+                "Added Delay (mo)": lag.expected_delay_beyond_base_months,
+                "Promised GW": round(target_gw, 2),
+                "Deliverable GW": deliverable_gw,
+                "Share Deliverable (%)": round((deliverable_gw / target_gw) * 100.0, 1) if target_gw > 0 else 0.0,
+                "Shortfall GW": round(max(0.0, target_gw - deliverable_gw), 2),
+                "Grid Copper Needed (kt)": phys.net_primary_copper_required_kt,
+                "Domestic Grid-Share Copper (kt)": grid_cu_supply,
+                "Domestic Grid Copper Balance (kt)": round(grid_cu_supply - phys.net_primary_copper_required_kt, 2),
             }
         )
 
-    res_df = pd.DataFrame(rows).sort_values("Execution Lag Score", ascending=False)
+    res_df = pd.DataFrame(rows).sort_values("Constraint Score (0-100)", ascending=False)
     ex_china = res_df[res_df["Country"] != "China"]
     ex_shortfall_pct = (
-        (ex_china["Unmet GW Gap"].sum() / ex_china["Target GW"].sum()) * 100.0
-        if not ex_china.empty and ex_china["Target GW"].sum() > 0
+        (ex_china["Shortfall GW"].sum() / ex_china["Promised GW"].sum()) * 100.0
+        if not ex_china.empty and ex_china["Promised GW"].sum() > 0
         else 0.0
     )
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [
-            "1. Scenario Stress-Test Simulator",
-            "2. 56-Year Historical Copper Cycles (1970 to 2026)",
-            "3. Geopolitics, Politics, and Behavioral Dossiers",
-            "4. 21 Falsification Triggers and SHA-256 Audit",
+            "1. Country Grid and Copper Simulator",
+            "2. 56 Years of Copper History (1970 to 2026)",
+            "3. Country Politics and Society Notes",
+            "4. 21 Watchlist Events and Data Sources",
         ]
     )
 
     with tab1:
         c1, c2, c3, c4 = st.columns(4)
-        c1.metric("7-Country Target Expansion", f"{res_df['Target GW'].sum():,.1f} GW")
+        c1.metric("Promised New Power (7 Countries)", f"{res_df['Promised GW'].sum():,.1f} GW")
         c2.metric(
-            "7-Country Realizable Base",
-            f"{res_df['Realizable GW'].sum():,.1f} GW",
-            delta=f"-{res_df['Unmet GW Gap'].sum():,.1f} GW unmet",
+            "Physically Deliverable Power",
+            f"{res_df['Deliverable GW'].sum():,.1f} GW",
+            delta=f"-{res_df['Shortfall GW'].sum():,.1f} GW short",
             delta_color="inverse",
         )
-        c3.metric("Ex-China Execution Shortfall", f"{ex_shortfall_pct:.1f}%")
-        c4.metric("Grid-Only Primary Copper Req", f"{res_df['Primary Copper Req (kt)'].sum():,.0f} kt")
+        c3.metric("Shortfall Outside China", f"{ex_shortfall_pct:.1f}%")
+        c4.metric("New Mined Copper Needed for Grids", f"{res_df['Grid Copper Needed (kt)'].sum():,.0f} kt")
 
         fig = go.Figure()
-        fig.add_trace(go.Bar(name="Realization Rate (%)", x=res_df["Country"], y=res_df["Realization (%)"], marker_color="#1B365D"))
-        fig.add_trace(go.Bar(name="Execution Lag Score (0-100)", x=res_df["Country"], y=res_df["Execution Lag Score"], marker_color="#B5482A"))
+        fig.add_trace(
+            go.Bar(
+                name="Share of Target Deliverable (%)",
+                x=res_df["Country"],
+                y=res_df["Share Deliverable (%)"],
+                marker_color="#1B365D",
+            )
+        )
+        fig.add_trace(
+            go.Bar(
+                name="Overall Constraint Score (0 to 100)",
+                x=res_df["Country"],
+                y=res_df["Constraint Score (0-100)"],
+                marker_color="#B5482A",
+            )
+        )
         fig.update_layout(
             barmode="group",
-            title="Execution Lag Score vs. Physically Realizable Capacity Share (%)",
+            title="Overall Constraint Score vs. Share of Promised Power Deliverable on Time",
             yaxis_title="Score or Percentage (%)",
         )
         st.plotly_chart(fig, use_container_width=True)
 
-        st.subheader("Live Country Constraint and Balance Table")
+        st.subheader("Country Results Table")
         st.dataframe(res_df, use_container_width=True, hide_index=True)
+
+        gcu_path = data_dir / "global_copper_balance_2026_2032.csv"
+        if gcu_path.exists():
+            st.subheader("Global Primary Copper Supply vs. Total Demand (2026 to 2032)")
+            st.dataframe(pd.read_csv(gcu_path), use_container_width=True, hide_index=True)
 
         dl1, dl2 = st.columns(2)
         with dl1:
             st.download_button(
-                label="Download Current Scenario Table (CSV)",
+                label="Download Current Table (CSV)",
                 data=res_df.to_csv(index=False).encode("utf-8"),
                 file_name="scenario_stress_test_output.csv",
                 mime="text/csv",
@@ -207,7 +236,7 @@ def main() -> None:
         with dl2:
             if EXCEL_PATH.exists():
                 st.download_button(
-                    label="Download Audited 6-Tab Live-Formula Excel Workbook (.xlsx)",
+                    label="Download Audited Excel Workbook (.xlsx)",
                     data=EXCEL_PATH.read_bytes(),
                     file_name="execution_gap_model.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -222,7 +251,7 @@ def main() -> None:
                 go.Scatter(
                     x=hist_df["year"],
                     y=hist_df["real_copper_price_usd_tonne"],
-                    name="Real Copper Price (2010 USD/t)",
+                    name="Inflation-Adjusted Copper Price (2010 USD/t)",
                     mode="lines+markers",
                     line={"color": "#1B365D", "width": 3},
                 ),
@@ -232,15 +261,15 @@ def main() -> None:
                 go.Scatter(
                     x=hist_df["year"],
                     y=hist_df["supply_response_lag_years"],
-                    name="Measured Supply-Response Lag (Years)",
+                    name="Time Needed for New Mines to Respond (Years)",
                     mode="lines+markers",
                     line={"color": "#B5482A", "width": 2.5, "dash": "dash"},
                 ),
                 secondary_y=True,
             )
-            fig_h.update_layout(title="56-Year Historical Real Copper Prices vs. Supply-Response Dead-Time (1970 to 2026)")
+            fig_h.update_layout(title="56 Years of Copper Prices vs. Mine Supply Delay (1970 to 2026)")
             fig_h.update_yaxes(title_text="Constant 2010 USD / tonne", secondary_y=False)
-            fig_h.update_yaxes(title_text="Supply Lag (Years)", secondary_y=True)
+            fig_h.update_yaxes(title_text="Years of Supply Delay", secondary_y=True)
             st.plotly_chart(fig_h, use_container_width=True)
             st.dataframe(hist_df, use_container_width=True, hide_index=True)
 
@@ -253,7 +282,7 @@ def main() -> None:
         if trig_path.exists():
             trig_df = pd.read_csv(trig_path)
             sel_countries = st.multiselect(
-                "Filter Falsification Triggers by Country",
+                "Filter Watchlist Events by Country",
                 options=sorted(trig_df["country"].unique().tolist()),
                 default=sorted(trig_df["country"].unique().tolist()),
             )
@@ -263,9 +292,9 @@ def main() -> None:
                 hide_index=True,
             )
         if REGISTRY_PATH.exists():
-            st.subheader("Cryptographic Primary-Source Provenance Registry (SHA-256)")
+            st.subheader("Verified Primary Data Sources (SHA-256)")
             st.dataframe(pd.read_csv(REGISTRY_PATH), use_container_width=True, hide_index=True)
-        with st.expander("View Transparent Model Assumptions (assumptions.json)"):
+        with st.expander("View All Model Assumptions (assumptions.json)"):
             st.json(json.loads(ASSUMPTIONS_PATH.read_text(encoding="utf-8")))
 
 

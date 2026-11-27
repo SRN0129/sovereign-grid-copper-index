@@ -1,22 +1,22 @@
 country,scenario_key,scenario_label,target_gw,realizable_gw,unmet_gw_gap,expected_delay_months,primary_copper_required_kt,adjusted_domestic_copper_supply_kt,net_copper_balance_kt
-Chile,baseline,Baseline,22.0,10.67,11.33,52.0,87.271,37100.0,37012.73
-Chile,tight_policy,Tight Policy and Export Controls,25.3,10.79,14.51,65.0,98.862,32648.0,32549.14
-Chile,social_fiscal_backlash,Social and Fiscal Backlash,20.9,7.98,12.92,71.2,83.407,30422.0,30338.59
-China,baseline,Baseline,2000.0,1905.8,94.2,1.5,7776.46,12600.0,4823.54
-China,tight_policy,Tight Policy and Export Controls,2300.0,1979.15,320.85,6.1,8817.979,11088.0,2270.02
-China,social_fiscal_backlash,Social and Fiscal Backlash,1900.0,1444.57,455.43,8.62,7429.287,10332.0,2902.71
-Democratic Republic of the Congo,baseline,Baseline,4.8,1.55,3.25,87.0,25.329,22400.0,22374.67
-Democratic Republic of the Congo,tight_policy,Tight Policy and Export Controls,5.52,1.54,3.98,108.6,27.986,19712.0,19684.01
-Democratic Republic of the Congo,social_fiscal_backlash,Social and Fiscal Backlash,4.56,1.14,3.42,121.05,24.444,18368.0,18343.56
+Chile,baseline,Baseline,22.0,10.67,11.33,52.0,87.271,9162.22,9074.95
+Chile,tight_policy,Tight Policy and Export Controls,25.3,9.21,16.09,67.76,98.862,8062.75,7963.89
+Chile,social_fiscal_backlash,Social and Fiscal Backlash,20.9,8.19,12.71,75.17,83.407,7513.02,7429.61
+China,baseline,Baseline,2000.0,1905.8,94.2,1.5,7776.46,3400.99,-4375.47
+China,tight_policy,Tight Policy and Export Controls,2300.0,1721.0,579.0,6.1,8817.979,2992.87,-5825.11
+China,social_fiscal_backlash,Social and Fiscal Backlash,1900.0,1520.6,379.4,8.62,7429.287,2788.81,-4640.48
+Democratic Republic of the Congo,baseline,Baseline,4.8,1.55,3.25,87.0,25.329,5908.22,5882.89
+Democratic Republic of the Congo,tight_policy,Tight Policy and Export Controls,5.52,1.32,4.2,111.87,27.986,5199.23,5171.24
+Democratic Republic of the Congo,social_fiscal_backlash,Social and Fiscal Backlash,4.56,1.18,3.38,125.75,24.444,4844.74,4820.3
 Germany,baseline,Baseline,200.0,78.2,121.8,95.0,703.041,0.0,-703.04
-Germany,tight_policy,Tight Policy and Export Controls,230.0,76.2,153.8,118.8,805.891,0.0,-805.89
-Germany,social_fiscal_backlash,Social and Fiscal Backlash,190.0,54.21,135.79,133.85,668.757,0.0,-668.76
-India,baseline,Baseline,380.0,210.22,169.78,37.0,1696.339,161.0,-1535.34
-India,tight_policy,Tight Policy and Export Controls,437.0,215.31,221.69,46.8,1903.059,141.68,-1761.38
-India,social_fiscal_backlash,Social and Fiscal Backlash,361.0,158.26,202.74,52.75,1627.433,132.02,-1495.41
-Peru,baseline,Baseline,8.5,3.73,4.77,65.0,39.825,18900.0,18860.17
-Peru,tight_policy,Tight Policy and Export Controls,9.77,3.73,6.04,81.2,44.514,16632.0,16587.49
-Peru,social_fiscal_backlash,Social and Fiscal Backlash,8.07,2.73,5.34,89.75,38.262,15498.0,15459.74
-United States,baseline,Baseline,525.0,219.71,305.29,75.0,2235.321,7000.0,4764.68
-United States,tight_policy,Tight Policy and Export Controls,603.75,217.59,386.16,93.85,2508.144,6160.0,3651.86
-United States,social_fiscal_backlash,Social and Fiscal Backlash,498.75,157.36,341.39,105.15,2144.38,5740.0,3595.62
+Germany,tight_policy,Tight Policy and Export Controls,230.0,66.04,163.96,119.48,805.891,0.0,-805.89
+Germany,social_fiscal_backlash,Social and Fiscal Backlash,190.0,56.8,133.2,134.83,668.757,0.0,-668.76
+India,baseline,Baseline,380.0,210.22,169.78,37.0,1696.339,38.32,-1658.02
+India,tight_policy,Tight Policy and Export Controls,437.0,186.05,250.95,47.63,1903.059,33.72,-1869.34
+India,social_fiscal_backlash,Social and Fiscal Backlash,361.0,165.15,195.85,53.94,1627.433,31.42,-1596.01
+Peru,baseline,Baseline,8.5,3.73,4.77,65.0,39.825,4164.8,4124.98
+Peru,tight_policy,Tight Policy and Export Controls,9.77,3.19,6.58,84.1,44.514,3665.02,3620.51
+Peru,social_fiscal_backlash,Social and Fiscal Backlash,8.07,2.81,5.26,93.93,38.262,3415.14,3376.88
+United States,baseline,Baseline,525.0,219.71,305.29,75.0,2235.321,1577.8,-657.52
+United States,tight_policy,Tight Policy and Export Controls,603.75,187.42,416.33,95.51,2508.144,1388.46,-1119.68
+United States,social_fiscal_backlash,Social and Fiscal Backlash,498.75,163.59,335.16,107.53,2144.38,1293.8,-850.58

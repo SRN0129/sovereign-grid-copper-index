@@ -1,0 +1,8 @@
+year,constrained_mine_growth_pct,historical_supply_lag_years,global_mined_copper_supply_kt,non_grid_economy_demand_kt,tracked_7country_grid_demand_kt,rest_of_world_grid_demand_kt,total_global_primary_demand_kt,global_primary_copper_balance_kt
+2026,1.5,11.5,23000.0,20750.0,1579.4,743.3,23072.7,-72.7
+2027,1.5,11.5,23345.0,21289.5,1651.2,777.0,23717.8,-372.8
+2028,1.5,11.5,23695.2,21843.0,1723.0,810.8,24376.9,-681.7
+2029,1.5,11.5,24050.6,22410.9,1794.8,844.6,25050.4,-999.8
+2030,1.5,11.5,24411.4,22993.6,1866.6,878.4,25738.6,-1327.3
+2031,1.5,11.5,24777.5,23591.5,1938.4,912.2,26442.0,-1664.5
+2032,1.5,11.5,25149.2,24204.8,2010.2,946.0,27161.0,-2011.8

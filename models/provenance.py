@@ -84,6 +84,7 @@ def verify_provenance(
         "scenario_deficits.csv",
         "sensitivity_summary.csv",
         "policy_triggers_watchlist.csv",
+        "global_copper_balance_2026_2032.csv",
     ),
 ) -> list[str]:
     """Verify source_id integrity across all processed CSV tables and local file hashes.

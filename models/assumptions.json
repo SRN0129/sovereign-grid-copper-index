@@ -1,5 +1,5 @@
 {
-  "model_version": "0.2.0",
+  "model_version": "1.0.0",
   "horizon_years": [2026, 2027, 2028, 2029, 2030, 2031, 2032],
   "tracked_countries": [
     "India",
@@ -20,8 +20,11 @@
     "transformer_lead_time_months": [12.0, 60.0],
     "queue_non_completion_pct": [10.0, 90.0],
     "lpt_capacity_deficit_ratio": [0.0, 0.70],
+    "hardware_import_exposure_pct": [0.0, 70.0],
     "median_permitting_months": [6.0, 84.0],
+    "p90_permitting_months": [12.0, 180.0],
     "budget_execution_shortfall_pct": [0.0, 60.0],
+    "utility_margin_distress_pct": [-15.0, 5.0],
     "social_disruption_incidents_yr": [0.0, 40.0],
     "electricity_cpi_minus_wage_pct": [-2.0, 10.0]
   },
@@ -38,7 +41,12 @@
     "copper_tonnes_per_mva_transformer": 0.35,
     "mva_transformer_per_gw_expansion": 2400.0,
     "secondary_scrap_recovery_rate": 0.32,
-    "base_construction_months": 24.0
+    "base_construction_months": 24.0,
+    "grid_share_of_total_copper_supply": 0.28,
+    "mine_slippage_annual_haircut_per_yr": 0.03,
+    "global_2026_mined_copper_kt_yr": 23000.0,
+    "global_non_grid_and_maint_copper_2026_kt_yr": 20750.0,
+    "global_non_grid_demand_growth_pct_yr": 2.6
   },
   "control_lag_parameters": {
     "election_window_months": 18.0,

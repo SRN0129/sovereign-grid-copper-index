@@ -1,8 +1,8 @@
-country,P_phys,G_reg,F_budget,S_social,execution_lag_score,expected_delay_months,tariff_freeze_probability,announced_new_gw,physically_realizable_gw_base,realizable_gw_p10,realizable_gw_p50,realizable_gw_p90,implied_copper_demand_kt,net_primary_copper_required_kt,lpt_capacity_deficit_ratio,domestic_copper_supply_horizon_kt
-Democratic Republic of the Congo,83.12,91.49,100.0,78.38,88.06,87.0,0.7939,4.8,1.55,1.4,1.55,1.74,37.249,25.329,1.0,22400.0
-United States,76.38,70.51,69.27,64.75,70.87,75.0,0.4378,525.0,219.71,196.65,220.21,247.38,3287.237,2235.321,0.7097,7000.0
-Peru,73.75,53.85,73.88,66.33,66.32,65.0,0.4789,8.5,3.73,3.38,3.72,4.16,58.566,39.825,0.8157,18900.0
-Germany,59.34,94.87,55.62,42.74,65.94,95.0,0.4619,200.0,78.2,68.82,78.36,90.19,1033.883,703.041,0.328,0.0
-Chile,69.25,38.46,71.6,66.53,59.94,52.0,0.8889,22.0,10.67,9.71,10.65,11.72,128.339,87.271,0.8137,37100.0
-India,23.53,33.33,67.72,47.34,40.07,37.0,0.567,380.0,210.22,192.46,210.24,230.52,2494.617,1696.339,0.1653,161.0
-China,6.75,22.26,10.02,4.19,11.54,1.5,0.0218,2000.0,1905.8,1742.11,1891.72,1992.52,11435.97,7776.46,0.0,12600.0
+country,P_phys,G_reg,F_budget,S_social,execution_lag_score,expected_delay_months,tariff_freeze_probability,hardware_import_exposure_pct,announced_new_gw,physically_realizable_gw_base,realizable_gw_p10,realizable_gw_p50,realizable_gw_p90,implied_copper_demand_kt,net_primary_copper_required_kt,primary_copper_p10_kt,primary_copper_p90_kt,lpt_capacity_deficit_ratio,domestic_copper_supply_horizon_kt,grid_allocated_copper_supply_kt,domestic_grid_copper_balance_kt
+Democratic Republic of the Congo,86.67,82.79,100.0,63.46,83.53,87.0,0.7939,98.8,4.8,1.55,1.38,1.54,1.72,37.249,25.329,22.21,28.66,1.0,21100.8,5908.22,5882.89
+United States,79.81,78.93,51.95,59.92,70.0,75.0,0.4378,63.9,525.0,219.71,195.52,219.58,248.4,3287.237,2235.321,1942.35,2519.3,0.7097,5635.0,1577.8,-657.52
+Peru,79.06,57.84,59.41,74.08,67.77,65.0,0.4789,96.1,8.5,3.73,3.36,3.73,4.13,58.566,39.825,34.86,44.95,0.8157,14874.3,4164.8,4124.98
+Germany,54.79,81.98,41.96,37.57,56.94,95.0,0.4619,24.8,200.0,78.2,68.85,78.13,89.98,1033.883,703.041,618.19,794.7,0.328,0.0,0.0,-703.04
+Chile,75.42,32.35,57.32,53.94,54.58,52.0,0.8889,96.0,22.0,10.67,9.71,10.65,11.72,128.339,87.271,75.84,98.59,0.8137,32722.2,9162.22,9074.95
+India,37.41,28.33,56.66,45.51,40.16,37.0,0.567,64.1,380.0,210.22,192.91,211.4,229.63,2494.617,1696.339,1472.39,1911.38,0.1653,136.85,38.32,-1658.02
+China,5.62,7.82,10.77,3.77,6.94,1.5,0.0218,0.0,2000.0,1905.8,1742.45,1881.72,1997.98,11435.97,7776.46,6705.99,8778.97,0.0,12146.4,3400.99,-4375.47
