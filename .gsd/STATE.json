@@ -2,7 +2,7 @@
   "project": "sovereign-grid-copper-index",
   "model_version": "1.0.0",
   "current_phase": "All Steps (0 through 7) Complete and Verified",
-  "repository_visibility": "private",
+  "repository_visibility": "public",
   "github_repo": "SRN0129/sovereign-grid-copper-index",
   "tracked_countries": [
     "India",
